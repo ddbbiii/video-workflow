@@ -1,0 +1,23 @@
+{
+  "id": "island-visitor",
+  "display_name": "岛上访客",
+  "identity": "声称要找一位多年未见的居民",
+  "age_impression": "约二十七岁",
+  "personality": "热情、健谈，笑容显得过分稳定",
+  "occupation": "自由摄影师",
+  "era": "当代",
+  "distinguishing_feature": "中分长发、浅色开衫、圆框眼镜",
+  "hair": "center-part",
+  "facial_hair": "none",
+  "headwear": "none",
+  "outfit": "cardigan",
+  "accessory": "glasses",
+  "default_expression": "speaking",
+  "face_style": "uncanny",
+  "palette": {
+    "skin": "#e2cbb7",
+    "hair": "#373036",
+    "clothing": "#718287",
+    "accent": "#c1ad80"
+  }
+}

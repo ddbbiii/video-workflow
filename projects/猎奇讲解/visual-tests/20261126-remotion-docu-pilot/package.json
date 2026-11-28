@@ -1,0 +1,24 @@
+{
+  "name": "remotion-docu-pilot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts DocumentaryPilot output/documentary-pilot.mp4 --codec=h264 --crf=20 --overwrite",
+    "pilot": "python3 scripts/generate_scene.py && pnpm run render",
+    "echo": "python3 scripts/generate_echo.py && remotion render src/index.ts EchoArchive output/echo-rough-cut.mp4 --codec=h264 --crf=20 --overwrite",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.310",
+    "@remotion/renderer": "^4.0.310",
+    "remotion": "^4.0.310",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "typescript": "^5.9.3"
+  }
+}

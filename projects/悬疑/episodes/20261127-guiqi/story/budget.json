@@ -1,0 +1,13 @@
+{
+  "visible_chars": 2300,
+  "cps_options": {
+    "suspense_default": 3.6,
+    "voice_reference": 4.6
+  },
+  "duration_seconds": {
+    "suspense_default": 638.89,
+    "voice_reference": 500.0,
+    "actual_voice": 507.966666
+  },
+  "status": "editable_jianying_draft_registered"
+}

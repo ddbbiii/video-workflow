@@ -15,17 +15,17 @@
 
 ## 交付口径（2026-11-14 起）
 
-**每集只交两件：正文视频 + 同基名 SRT。**
+**通用线路每集交正文视频 + 同基名 SRT。** 悬疑线另交独立引入图片，具体见该线路规则。
 
 悬疑线单独覆盖为三类：**引入图片 + 正文视频 + 正文字幕**，引入不做字幕、不拼入正文视频，见 [`rules/悬疑/delivery.md`](rules/悬疑/delivery.md)。其他线路沿用以下默认规则。
 
-- 视频：`projects/<线路>/episodes/<集>/video/final/<线路>_<中文剧名>_正文_vN.mp4`，只含完整正文，无片头、无标题、无字幕、无文字层、无音轨、无字幕流。
-- SRT：同集 `video/srt/`，覆盖正文、`00:00:00,000` 起、每条 ≤20 字、估算时间轴。
-- 配音、混音、BGM、字幕烧录、封面、发布全部由用户手动。
+- 视频：`projects/<线路>/episodes/<集>/video/final/<线路>_<中文剧名>_正文_vN.mp4`，只含完整正文画面，无片头、无标题、无文字层、无音轨、无字幕流。
+- SRT：与正文视频同目录、同基名，覆盖正文、`00:00:00,000` 起、每条 ≤20 字。时间轴按线路规则处理，悬疑线按用户在剪映生成的实际旁白分段对齐。
+- 助手不制作或混入配音、BGM，不烧录字幕。悬疑线由用户提供剪映旁白分段，助手负责独立 SRT、正文画面和视频。
 - 不落成品库、不写成品卡、不登记索引。
 - 规则见 [`rules/shared/delivery.md`](rules/shared/delivery.md)、[`rules/shared/srt.md`](rules/shared/srt.md)；流程见 [`rules/shared/video-workflow.md`](rules/shared/video-workflow.md)。
 
-当前维护线路为悬疑、小球、人生体验、萌宠；状态见各项目 `LINE_STATE.md`。退役线路（助眠解说、猎奇、音乐线、抖音特效）与外卖之谜、potato-grow-test 已归档到 `shared/archive/`，不再维护。
+当前维护线路为悬疑、小球、人生体验、萌宠。新设的 [猎奇讲解线](projects/猎奇讲解/README.md) 已保留 Remotion 技术样片，等用户提供新选题。各线状态见 [线路索引](indexes/LINE_INDEX.md)。退役线路（助眠解说、原「猎奇」、音乐线、抖音特效）与外卖之谜、potato-grow-test 已归档到 `shared/archive/`，不再维护。
 
 历史规则、旧片头/TTS/烧录工具链归档在仓库旁：`../video-archive/20261114-body-only/`。默认不读，只有用户点名才恢复。
 

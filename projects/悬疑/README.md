@@ -4,6 +4,8 @@
 
 当前选材入口：[`planning/CURRENT.md`](planning/CURRENT.md)。2026-11-19 用户已废弃全部旧的未开做故事，旧候选与旧 shortlist 不再作为制作输入；归档见 [`archive/未开做故事废弃-20261119/README.md`](archive/未开做故事废弃-20261119/README.md)。
 
+人物定妆与动画执行唯一规范：[悬疑人物动画工作流](../../rules/悬疑/animation-workflow.md)。工程位于 [`animation-workflow/`](animation-workflow/)。
+
 ## 目录
 
 ```

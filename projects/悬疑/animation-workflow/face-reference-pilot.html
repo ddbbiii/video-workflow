@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>陌生舞者脸部测试</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #101214; }
+      body { display: grid; place-items: center; }
+      svg { display: block; width: 100vw; height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <svg id="frame" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" aria-label="陌生舞者脸部测试">
+      <defs>
+        <radialGradient id="roomLight" cx="50%" cy="43%" r="65%">
+          <stop offset="0" stop-color="#343231" stop-opacity=".74" />
+          <stop offset=".54" stop-color="#1b1c1d" stop-opacity=".58" />
+          <stop offset="1" stop-color="#08090a" />
+        </radialGradient>
+        <clipPath id="mouthClip"><path id="mouthClipShape" /></clipPath>
+      </defs>
+      <rect width="1920" height="1080" fill="url(#roomLight)" />
+      <g id="portrait" transform="translate(960 540)">
+        <path d="M-92 220 Q-100 338 -167 393 L0 474 L167 393 Q100 338 92 220Z" fill="#c3bcaf" stroke="#211f20" stroke-width="12" stroke-linejoin="round" />
+        <path d="M-126 326 L-196 395 L-86 474 L0 411 L86 474 L196 395 L126 326Z" fill="#e2ddd2" stroke="#211f20" stroke-width="10" stroke-linejoin="round" />
+        <path d="M-196 395 L-329 466 L-290 650 L290 650 L329 466 L196 395 L86 474 L0 411 L-86 474Z" fill="#25292d" stroke="#17191b" stroke-width="12" stroke-linejoin="round" />
+        <path d="M0 411 L-86 474 L-36 650 L36 650 L86 474Z" fill="#aaa397" stroke="#211f20" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-270 -238 Q-265 -385 -113 -412 Q62 -446 222 -353 Q309 -296 294 -141 L275 158 Q260 312 102 374 Q-70 393 -209 296 Q-283 235 -286 90Z" fill="#c8c2b8" stroke="#201f20" stroke-width="13" stroke-linejoin="round" />
+        <path d="M127 -393 Q278 -328 276 -169 L257 129 Q247 260 135 333 Q197 271 207 155 L218 -119 Q228 -278 127 -393Z" fill="#655d55" opacity=".18" />
+        <ellipse cx="-280" cy="-23" rx="37" ry="63" fill="#bcb4a7" stroke="#201f20" stroke-width="10" />
+        <ellipse cx="283" cy="-18" rx="34" ry="60" fill="#b0a89c" stroke="#201f20" stroke-width="10" />
+        <path d="M-291 -124 Q-325 -255 -274 -343 Q-224 -435 -126 -443 Q-24 -474 63 -424 Q151 -464 230 -393 Q315 -314 300 -246 Q298 -180 267 -123 L252 -250 Q182 -272 106 -257 Q15 -282 -74 -266 Q-162 -267 -218 -224 L-263 -112Z" fill="#303236" stroke="#1d1e20" stroke-width="13" stroke-linejoin="round" />
+        <path d="M-241 -365 Q-155 -438 -76 -414 Q-24 -399 15 -364 Q-78 -395 -159 -348 Q-217 -314 -265 -235 Q-275 -311 -241 -365Z" fill="#3b3d40" opacity=".8" />
+        <path d="M-151 -188 Q-94 -205 -34 -192" fill="none" stroke="#282728" stroke-width="15" stroke-linecap="round" />
+        <path d="M35 -192 Q94 -205 153 -186" fill="none" stroke="#282728" stroke-width="15" stroke-linecap="round" />
+        <ellipse cx="-91" cy="-137" rx="36" ry="20" fill="#eee8dc" stroke="#242324" stroke-width="7" />
+        <ellipse cx="95" cy="-137" rx="36" ry="20" fill="#eee8dc" stroke="#242324" stroke-width="7" />
+        <circle cx="-84" cy="-151" r="8" fill="#202123" />
+        <circle cx="101" cy="-151" r="8" fill="#202123" />
+        <path d="M-2 -116 Q-27 -40 -9 -13 Q4 -6 18 -18" fill="none" stroke="#81796e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M-195 12 Q-218 37 -211 61" fill="none" stroke="#5d5550" stroke-width="8" stroke-linecap="round" opacity="0" id="leftCrease" />
+        <path d="M195 12 Q218 37 211 61" fill="none" stroke="#5d5550" stroke-width="8" stroke-linecap="round" opacity="0" id="rightCrease" />
+        <path id="mouth" d="" fill="#191616" stroke="#151414" stroke-width="11" stroke-linejoin="round" />
+        <g id="teeth" clip-path="url(#mouthClip)" opacity="0">
+          <path id="toothPlate" fill="#eee6d7" d="" />
+          <g id="toothGrid" fill="none" stroke="#817a72" stroke-width="5" />
+        </g>
+      </g>
+    </svg>
+    <script type="module" src="/src/face-reference-pilot.js"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 980" role="img" aria-labelledby="title description">
+  <title id="title">空白二维基础人形模板</title>
+  <desc id="description">正面全身、无五官、无头发、无服装和配饰的分层人体模板</desc>
+  <g id="figure" fill="#d6d1c4" stroke="#343c3a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <g id="legs">
+      <g id="leg-left">
+        <path id="thigh-left" d="M307 548 Q294 532 275 544 L254 565 Q249 580 257 598 L277 704 Q283 730 307 733 L323 724 Q333 714 329 693 L321 599Z"/>
+        <circle id="knee-left" cx="301" cy="718" r="25" fill="#c2c1b7"/>
+        <path id="shin-left" d="M283 729 Q267 739 270 759 L279 875 Q281 895 300 897 L321 896 Q340 893 339 874 L338 755 Q337 735 320 730Z"/>
+        <path id="foot-left" d="M283 882 Q271 892 268 913 L268 925 Q270 936 282 937 L348 937 Q363 936 365 924 L365 915 Q364 904 350 896 L321 882Z"/>
+      </g>
+      <g id="leg-right">
+        <path id="thigh-right" d="M413 548 Q426 532 445 544 L466 565 Q471 580 463 598 L443 704 Q437 730 413 733 L397 724 Q387 714 391 693 L399 599Z"/>
+        <circle id="knee-right" cx="419" cy="718" r="25" fill="#c2c1b7"/>
+        <path id="shin-right" d="M437 729 Q453 739 450 759 L441 875 Q439 895 420 897 L399 896 Q380 893 381 874 L382 755 Q383 735 400 730Z"/>
+        <path id="foot-right" d="M437 882 Q449 892 452 913 L452 925 Q450 936 438 937 L372 937 Q357 936 355 924 L355 915 Q356 904 370 896 L399 882Z"/>
+      </g>
+    </g>
+    <g id="torso">
+      <path id="torso-shape" d="M310 310 Q360 292 410 310 L455 334 Q478 347 470 374 L453 526 Q450 552 426 558 L294 558 Q270 552 267 526 L250 374 Q242 347 265 334Z"/>
+      <path id="neck" d="M332 269 L332 319 Q360 341 388 319 L388 269Z"/>
+    </g>
+    <g id="arms">
+      <g id="arm-left">
+        <path id="upper-arm-left" d="M267 344 Q245 333 230 353 L184 443 Q172 465 186 482 L198 491 Q218 499 231 480 L282 398 Q294 376 280 356Z"/>
+        <circle id="elbow-left" cx="202" cy="480" r="22" fill="#c2c1b7"/>
+        <g id="forearm-left">
+          <path id="forearm-shape-left" d="M190 485 Q174 478 161 491 L111 574 Q98 596 115 612 L131 622 Q150 631 164 611 L210 529 Q221 506 204 490Z"/>
+          <path id="hand-left" d="M112 587 Q95 577 82 593 L72 606 Q61 623 78 637 L99 654 Q116 666 130 647 L141 632 Q153 614 136 600Z"/>
+        </g>
+      </g>
+      <g id="arm-right">
+        <path id="upper-arm-right" d="M453 344 Q475 333 490 353 L536 443 Q548 465 534 482 L522 491 Q502 499 489 480 L438 398 Q426 376 440 356Z"/>
+        <circle id="elbow-right" cx="518" cy="480" r="22" fill="#c2c1b7"/>
+        <g id="forearm-right">
+          <path id="forearm-shape-right" d="M530 485 Q546 478 559 491 L609 574 Q622 596 605 612 L589 622 Q570 631 556 611 L510 529 Q499 506 516 490Z"/>
+          <path id="hand-right" d="M608 587 Q625 577 638 593 L648 606 Q659 623 642 637 L621 654 Q604 666 590 647 L579 632 Q567 614 584 600Z"/>
+        </g>
+      </g>
+    </g>
+    <g id="head">
+      <path id="head-shape" d="M360 80 Q433 80 445 155 L438 242 Q430 296 360 307 Q290 296 282 242 L275 155 Q287 80 360 80Z"/>
+    </g>
+  </g>
+</svg>

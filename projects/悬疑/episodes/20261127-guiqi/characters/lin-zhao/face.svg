@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="250 65 220 250"><path id="face-base" d="M360 80 Q433 80 445 155 L438 242 Q430 296 360 307 Q290 296 282 242 L275 155 Q287 80 360 80Z" fill="#a4978b" stroke="#343c3a" stroke-width="10" stroke-linejoin="round"/><g id="hair" fill="#28282b" stroke="#343c3a" stroke-width="8" stroke-linejoin="round"><path d="M278 157 Q272 87 332 78 Q397 67 437 111 Q447 127 443 160 L426 148 Q416 124 397 116 Q363 132 324 120 Q301 131 289 159Z"/></g><g id="expressions"><g id="expression-neutral" display="none">    <g fill="none" stroke="#343c3a" stroke-width="8" stroke-linecap="round">
+      <path d="M304 157 Q325 148 346 157"/>
+      <path d="M378 153 Q398 147 418 158"/>
+    </g>
+    <g fill="#f0eee6" stroke="#343c3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="326" cy="188" rx="23" ry="27"/>
+      <ellipse cx="397" cy="188" rx="23" ry="27"/>
+      <circle cx="330" cy="190" r="6" fill="#343c3a" stroke="none"/>
+      <circle cx="394" cy="185" r="6" fill="#343c3a" stroke="none"/>
+    </g>
+    <g fill="none" stroke="#343c3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M360 193 L353 220 L366 221"/>
+    </g>
+    <g fill="#343c3a" stroke="#343c3a" stroke-width="6" stroke-linejoin="round">
+      <path d="M312 246 Q360 260 408 246 Q399 278 360 281 Q323 278 312 246Z"/>
+      <path d="M320 251 Q360 263 400 251 Q397 258 393 264 L327 264 Q323 258 320 251Z" fill="#f0eee6" stroke="none"/>
+      <path d="M345 257 L344 264 M360 260 L360 265 M376 257 L377 264" fill="none" stroke="#343c3a" stroke-width="3"/>
+    </g>
+</g><g id="expression-speaking" display="none">    <g fill="none" stroke="#343c3a" stroke-width="8" stroke-linecap="round">
+      <path d="M304 157 Q325 148 346 157"/>
+      <path d="M378 153 Q398 147 418 158"/>
+    </g>
+    <g fill="#f0eee6" stroke="#343c3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="326" cy="188" rx="23" ry="27"/>
+      <ellipse cx="397" cy="188" rx="23" ry="27"/>
+      <circle cx="330" cy="190" r="6" fill="#343c3a" stroke="none"/>
+      <circle cx="394" cy="185" r="6" fill="#343c3a" stroke="none"/>
+    </g>
+    <g fill="none" stroke="#343c3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M360 193 L353 220 L366 221"/>
+    </g>
+    <g fill="#343c3a" stroke="#343c3a" stroke-width="6" stroke-linejoin="round">
+      <path d="M316 245 Q360 260 404 245 Q398 278 360 283 Q323 278 316 245Z"/>
+      <path d="M324 251 Q360 263 396 251 Q393 259 389 265 L331 265 Q327 259 324 251Z" fill="#f0eee6" stroke="none"/>
+      <path d="M346 257 L345 265 M361 260 L361 266 M376 257 L377 265" fill="none" stroke="#343c3a" stroke-width="3"/>
+    </g>
+</g><g id="expression-worried">    <g fill="none" stroke="#343c3a" stroke-width="8" stroke-linecap="round">
+      <path d="M304 159 Q325 169 347 181"/>
+      <path d="M376 180 Q397 166 416 157"/>
+    </g>
+    <g fill="#f0eee6" stroke="#343c3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="326" cy="188" rx="23" ry="27"/>
+      <ellipse cx="397" cy="188" rx="23" ry="27"/>
+      <circle cx="330" cy="190" r="6" fill="#343c3a" stroke="none"/>
+      <circle cx="394" cy="185" r="6" fill="#343c3a" stroke="none"/>
+    </g>
+    <g fill="none" stroke="#343c3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M360 193 L353 220 L366 221"/>
+    </g>
+    <g fill="none" stroke="#343c3a" stroke-width="8" stroke-linecap="round">
+      <path d="M330 258 Q360 245 390 258"/>
+    </g>
+</g><g id="expression-surprised" display="none">    <g fill="none" stroke="#343c3a" stroke-width="8" stroke-linecap="round">
+      <path d="M304 150 Q326 139 348 149"/>
+      <path d="M375 147 Q396 136 417 147"/>
+    </g>
+    <g fill="#f0eee6" stroke="#343c3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="326" cy="188" rx="23" ry="27"/>
+      <ellipse cx="397" cy="188" rx="23" ry="27"/>
+      <circle cx="330" cy="190" r="6" fill="#343c3a" stroke="none"/>
+      <circle cx="394" cy="185" r="6" fill="#343c3a" stroke="none"/>
+    </g>
+    <g fill="none" stroke="#343c3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M360 193 L353 220 L366 221"/>
+    </g>
+    <g fill="#343c3a" stroke="#343c3a" stroke-width="6">
+      <ellipse cx="360" cy="255" rx="13" ry="20"/>
+    </g>
+</g></g></svg>

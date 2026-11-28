@@ -1,0 +1,19 @@
+{
+  "delivery": "两张 1920×1080 无字 PNG，单独交付，未剪入正文 MP4",
+  "shots": [
+    {
+      "id": "INTRO01",
+      "cue": "你开着跑车，副驾驶坐着一个大你二十岁的女人。她的年纪够当你妈了，但她是你谈了快三年的女朋友。",
+      "file": "image/intro/v1/人生体验_高中毕业直接傍富婆_引入_01_v1.png",
+      "visual": "斜前方看深绿色敞篷跑车，车顶完全收起，主角握方向盘，女友坐副驾驶。",
+      "request_log": "logs/requests/intro-01.json"
+    },
+    {
+      "id": "INTRO02",
+      "cue": "今天要体验的人生副本是：高中毕业直接傍富婆。",
+      "file": "image/intro/v1/人生体验_高中毕业直接傍富婆_引入_02_v1.png",
+      "visual": "刚毕业的主角把备考书推到一边，手放上游戏鼠标。",
+      "request_log": "logs/requests/intro-02.json"
+    }
+  ]
+}

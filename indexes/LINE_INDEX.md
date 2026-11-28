@@ -6,6 +6,7 @@
 | 小球 | debugging；调试中 | `projects/小球/` |
 | 人生体验 | active；EP02 旧口径 v5 已出（含片头，不回改） | `projects/人生体验/` |
 | 萌宠 | debugging；调试中 | `projects/萌宠/` |
+| 猎奇讲解（暂名） | 待选题，Remotion 样片已验证 | [项目入口](../projects/猎奇讲解/README.md) |
 
 项目根统一位于 `projects/`；可复用资产、规则分别位于 `assets/`、`rules/`。退役线路见 `ARCHIVED_LINES.md`，数据保留在 `shared/archive/`。
 

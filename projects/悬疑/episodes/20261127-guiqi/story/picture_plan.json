@@ -1,0 +1,1166 @@
+{
+  "source": "Jianying smart-caption timing",
+  "duration": 507.967,
+  "paragraphs": [
+    {
+      "id": "P001",
+      "chapter": "第一章 · 安装",
+      "text": "林昭被手机震醒。",
+      "visible_chars": 7,
+      "start": 0.0,
+      "end": 1.833,
+      "duration": 1.833,
+      "image": "P001.png"
+    },
+    {
+      "id": "P002",
+      "chapter": "第一章 · 安装",
+      "text": "屏幕亮着，通知栏里多了一条消息——来自一个她从没见过的APP，图标是纯黑色的，名字只有两个字：归期。",
+      "visible_chars": 43,
+      "start": 1.833,
+      "end": 11.4,
+      "duration": 9.567,
+      "image": "P002.png"
+    },
+    {
+      "id": "P003",
+      "chapter": "第一章 · 安装",
+      "text": "“林昭，你明天会接到一个陌生来电。”",
+      "visible_chars": 14,
+      "start": 11.4,
+      "end": 14.433,
+      "duration": 3.033,
+      "image": "P003.png"
+    },
+    {
+      "id": "P004",
+      "chapter": "第一章 · 安装",
+      "text": "她以为是推送广告或者中病毒了，长按图标想卸载。图标纹丝不动。重启手机，APP还在。恢复出厂设置，开机后第一个弹出来的就是这个黑色图标。",
+      "visible_chars": 60,
+      "start": 14.433,
+      "end": 27.1,
+      "duration": 12.667,
+      "image": "P004.png"
+    },
+    {
+      "id": "P005",
+      "chapter": "第一章 · 安装",
+      "text": "林昭把手机扣在床头，翻了个身。",
+      "visible_chars": 13,
+      "start": 27.1,
+      "end": 29.967,
+      "duration": 2.867,
+      "image": "P005.png"
+    },
+    {
+      "id": "P006",
+      "chapter": "第一章 · 安装",
+      "text": "第二天下午三点，一个陌生号码打进来。她犹豫了两秒，接了。",
+      "visible_chars": 24,
+      "start": 29.967,
+      "end": 35.433,
+      "duration": 5.466,
+      "image": "P006.png"
+    },
+    {
+      "id": "P007",
+      "chapter": "第一章 · 安装",
+      "text": "“您好，请问是林昭女士吗？我是XX快递，您的包裹到了，麻烦下来取一下。”",
+      "visible_chars": 29,
+      "start": 35.433,
+      "end": 42.067,
+      "duration": 6.634,
+      "image": "P007.png"
+    },
+    {
+      "id": "P008",
+      "chapter": "第一章 · 安装",
+      "text": "林昭站在小区门口，看着快递员把包裹递过来，后背突然发凉。",
+      "visible_chars": 25,
+      "start": 42.067,
+      "end": 47.080294,
+      "duration": 5.013294,
+      "image": "P008.png"
+    },
+    {
+      "id": "P009",
+      "chapter": "第一章 · 安装",
+      "text": "包裹是她三个月前买的书。",
+      "visible_chars": 11,
+      "start": 47.080294,
+      "end": 49.367,
+      "duration": 2.286706,
+      "image": "P009.png"
+    },
+    {
+      "id": "P010",
+      "chapter": "第一章 · 安装",
+      "text": "归期说的“陌生来电”，确实是陌生的。",
+      "visible_chars": 14,
+      "start": 49.367,
+      "end": 52.2,
+      "duration": 2.833,
+      "image": "P010.png"
+    },
+    {
+      "id": "P011",
+      "chapter": "第二章 · 验证",
+      "text": "接下来三天，归期又发了三条预告：",
+      "visible_chars": 14,
+      "start": 52.2,
+      "end": 55.233,
+      "duration": 3.033,
+      "image": "P011.png"
+    },
+    {
+      "id": "P012",
+      "chapter": "第二章 · 验证",
+      "text": "“10月18日，14:23，你会在便利店遇到一个穿红色风衣的女人。”",
+      "visible_chars": 28,
+      "start": 55.233,
+      "end": 61.467,
+      "duration": 6.234,
+      "image": "P012.png"
+    },
+    {
+      "id": "P013",
+      "chapter": "第二章 · 验证",
+      "text": "“10月19日，08:05，你住的楼里会停一次电，持续四分钟。”",
+      "visible_chars": 25,
+      "start": 61.467,
+      "end": 66.027455,
+      "duration": 4.560455,
+      "image": "P013.png"
+    },
+    {
+      "id": "P014",
+      "chapter": "第二章 · 验证",
+      "text": "“10月20日，23:47，你阳台上那盆绿萝会掉一片叶子。”",
+      "visible_chars": 24,
+      "start": 66.027455,
+      "end": 71.256,
+      "duration": 5.228545,
+      "image": "P014.png"
+    },
+    {
+      "id": "P015",
+      "chapter": "第二章 · 验证",
+      "text": "林昭一条一条地验证。",
+      "visible_chars": 9,
+      "start": 71.256,
+      "end": 73.233,
+      "duration": 1.977,
+      "image": "P015.png"
+    },
+    {
+      "id": "P016",
+      "chapter": "第二章 · 验证",
+      "text": "红风衣女人在14:23准时出现在便利店收银台旁边，正在翻钱包找零钱。停电在08:05开始，08:09恢复，精确到秒。绿萝掉叶子——她亲眼看到那片叶子在23:47脱落，落在泥土上发出极轻的声响。",
+      "visible_chars": 83,
+      "start": 73.233,
+      "end": 92.867,
+      "duration": 19.634,
+      "image": "P016.png"
+    },
+    {
+      "id": "P017",
+      "chapter": "第二章 · 验证",
+      "text": "林昭开始害怕了。",
+      "visible_chars": 7,
+      "start": 92.867,
+      "end": 94.7,
+      "duration": 1.833,
+      "image": "P017.png"
+    },
+    {
+      "id": "P018",
+      "chapter": "第二章 · 验证",
+      "text": "她上网搜索“归期APP”，没有任何结果。问朋友，没人听过。找手机维修店，师傅检查完说：“你这手机上没装什么奇怪的软件啊。”",
+      "visible_chars": 50,
+      "start": 94.7,
+      "end": 105.9,
+      "duration": 11.2,
+      "image": "P018.png"
+    },
+    {
+      "id": "P019",
+      "chapter": "第二章 · 验证",
+      "text": "但它就在那儿，安安静静地待在屏幕上，像一个不存在的幽灵。",
+      "visible_chars": 25,
+      "start": 105.9,
+      "end": 111.167,
+      "duration": 5.267,
+      "image": "P019.png"
+    },
+    {
+      "id": "P020",
+      "chapter": "第三章 · 升级",
+      "text": "10月23日，归期发了一条不一样的预告。",
+      "visible_chars": 18,
+      "start": 111.167,
+      "end": 114.567,
+      "duration": 3.4,
+      "image": "P020.png"
+    },
+    {
+      "id": "P021",
+      "chapter": "第三章 · 升级",
+      "text": "“10月25日，17:02，你楼下水果摊的老周会死。死因：心源性猝死。”",
+      "visible_chars": 28,
+      "start": 114.567,
+      "end": 120.374,
+      "duration": 5.807,
+      "image": "P021.png"
+    },
+    {
+      "id": "P022",
+      "chapter": "第三章 · 升级",
+      "text": "林昭愣住了。",
+      "visible_chars": 5,
+      "start": 120.374,
+      "end": 121.689,
+      "duration": 1.315,
+      "image": "P022.png"
+    },
+    {
+      "id": "P023",
+      "chapter": "第三章 · 升级",
+      "text": "老周，五十六岁，在小区门口摆摊卖了十二年水果。每天下午都会给路过的住户塞两根葱，说是“搭头”。他老婆前年走了，儿子在外地，一个人守着摊子，晚上收摊后会在路边坐着抽一根烟。",
+      "visible_chars": 74,
+      "start": 121.689,
+      "end": 138.167,
+      "duration": 16.478,
+      "image": "P023.png"
+    },
+    {
+      "id": "P024",
+      "chapter": "第三章 · 升级",
+      "text": "林昭不认识老周，但她每天下班都会从他摊子前经过。",
+      "visible_chars": 22,
+      "start": 138.167,
+      "end": 143.133,
+      "duration": 4.966,
+      "image": "P024.png"
+    },
+    {
+      "id": "P025",
+      "chapter": "第三章 · 升级",
+      "text": "10月25日下午，林昭提前半小时下了班。",
+      "visible_chars": 18,
+      "start": 143.133,
+      "end": 146.933,
+      "duration": 3.8,
+      "image": "P025.png"
+    },
+    {
+      "id": "P026",
+      "chapter": "第三章 · 升级",
+      "text": "她站在水果摊对面的人行道上，盯着老周。老周正在给一个老太太称橘子，笑得满脸褶子。",
+      "visible_chars": 36,
+      "start": 146.933,
+      "end": 154.1,
+      "duration": 7.167,
+      "image": "P026.png"
+    },
+    {
+      "id": "P027",
+      "chapter": "第三章 · 升级",
+      "text": "17:00。老周把橘子递过去，老太太走了。",
+      "visible_chars": 17,
+      "start": 154.1,
+      "end": 157.554111,
+      "duration": 3.454111,
+      "image": "P027.png"
+    },
+    {
+      "id": "P028",
+      "chapter": "第三章 · 升级",
+      "text": "17:01。老周弯腰整理地上的苹果箱。",
+      "visible_chars": 16,
+      "start": 157.554111,
+      "end": 161.16675,
+      "duration": 3.612639,
+      "image": "P028.png"
+    },
+    {
+      "id": "P029",
+      "chapter": "第三章 · 升级",
+      "text": "17:02。",
+      "visible_chars": 4,
+      "start": 161.16675,
+      "end": 162.1,
+      "duration": 0.93325,
+      "image": "P029.png"
+    },
+    {
+      "id": "P030",
+      "chapter": "第三章 · 升级",
+      "text": "老周直起腰的瞬间，手按在了胸口。他的表情没有痛苦，只是困惑，像一个突然忘了要说什么的人。然后他缓缓地、缓缓地跪了下去，脸朝下倒在了一箱脐橙旁边。",
+      "visible_chars": 64,
+      "start": 162.1,
+      "end": 176.333,
+      "duration": 14.233,
+      "image": "P030.png"
+    },
+    {
+      "id": "P031",
+      "chapter": "第三章 · 升级",
+      "text": "林昭冲过去，摸他的颈动脉。",
+      "visible_chars": 11,
+      "start": 176.333,
+      "end": 179.012769,
+      "duration": 2.679769,
+      "image": "P031.png"
+    },
+    {
+      "id": "P032",
+      "chapter": "第三章 · 升级",
+      "text": "没有。",
+      "visible_chars": 2,
+      "start": 179.012769,
+      "end": 179.5,
+      "duration": 0.487231,
+      "image": "P032.png"
+    },
+    {
+      "id": "P033",
+      "chapter": "第三章 · 升级",
+      "text": "她拨打120，做心肺复苏。救护车来了，人没救回来。",
+      "visible_chars": 21,
+      "start": 179.5,
+      "end": 184.0,
+      "duration": 4.5,
+      "image": "P033.png"
+    },
+    {
+      "id": "P034",
+      "chapter": "第三章 · 升级",
+      "text": "警察做笔录的时候问她：“你和死者什么关系？”",
+      "visible_chars": 18,
+      "start": 184.0,
+      "end": 187.567,
+      "duration": 3.567,
+      "image": "P034.png"
+    },
+    {
+      "id": "P035",
+      "chapter": "第三章 · 升级",
+      "text": "“邻居。”她说。",
+      "visible_chars": 4,
+      "start": 187.567,
+      "end": 188.867,
+      "duration": 1.3,
+      "image": "P035.png"
+    },
+    {
+      "id": "P036",
+      "chapter": "第三章 · 升级",
+      "text": "“你为什么会在那个时间点出现在那里？”",
+      "visible_chars": 16,
+      "start": 188.867,
+      "end": 191.7,
+      "duration": 2.833,
+      "image": "P036.png"
+    },
+    {
+      "id": "P037",
+      "chapter": "第三章 · 升级",
+      "text": "林昭张了张嘴，说不出话。",
+      "visible_chars": 10,
+      "start": 191.7,
+      "end": 194.2,
+      "duration": 2.5,
+      "image": "P037.png"
+    },
+    {
+      "id": "P038",
+      "chapter": "第四章 · 干预",
+      "text": "10月28日，归期又发了预告。",
+      "visible_chars": 13,
+      "start": 194.2,
+      "end": 197.033,
+      "duration": 2.833,
+      "image": "P038.png"
+    },
+    {
+      "id": "P039",
+      "chapter": "第四章 · 干预",
+      "text": "“10月30日，12:15，你公司楼下的外卖员小陈会死。死因：交通事故。”",
+      "visible_chars": 29,
+      "start": 197.033,
+      "end": 202.82,
+      "duration": 5.787,
+      "image": "P039.png"
+    },
+    {
+      "id": "P040",
+      "chapter": "第四章 · 干预",
+      "text": "小陈，二十四岁，每天中午都会来公司楼下取餐。林昭见过他很多次，总是跑得满头汗，头盔都没来得及戴好。",
+      "visible_chars": 43,
+      "start": 202.82,
+      "end": 213.0,
+      "duration": 10.18,
+      "image": "P040.png"
+    },
+    {
+      "id": "P041",
+      "chapter": "第四章 · 干预",
+      "text": "这一次，林昭决定干预。",
+      "visible_chars": 9,
+      "start": 213.0,
+      "end": 215.033,
+      "duration": 2.033,
+      "image": "P041.png"
+    },
+    {
+      "id": "P042",
+      "chapter": "第四章 · 干预",
+      "text": "10月30日中午，她提前二十分钟下楼，在取餐点附近等着。12:10，小陈骑着电动车到了，跳下车就往餐厅跑。",
+      "visible_chars": 46,
+      "start": 215.033,
+      "end": 225.0,
+      "duration": 9.967,
+      "image": "P042.png"
+    },
+    {
+      "id": "P043",
+      "chapter": "第四章 · 干预",
+      "text": "林昭拦住他：“等一下，你车没锁。”",
+      "visible_chars": 12,
+      "start": 225.0,
+      "end": 228.167,
+      "duration": 3.167,
+      "image": "P043.png"
+    },
+    {
+      "id": "P044",
+      "chapter": "第四章 · 干预",
+      "text": "小陈回头看了一眼电动车，愣了一下：“哦，谢谢啊。”他跑回去锁车，耽误了两分钟。",
+      "visible_chars": 31,
+      "start": 228.167,
+      "end": 234.967,
+      "duration": 6.8,
+      "image": "P044.png"
+    },
+    {
+      "id": "P045",
+      "chapter": "第四章 · 干预",
+      "text": "12:15，小陈骑着电动车离开了。",
+      "visible_chars": 14,
+      "start": 234.967,
+      "end": 238.167,
+      "duration": 3.2,
+      "image": "P045.png"
+    },
+    {
+      "id": "P046",
+      "chapter": "第四章 · 干预",
+      "text": "林昭松了一口气。",
+      "visible_chars": 7,
+      "start": 238.167,
+      "end": 239.767,
+      "duration": 1.6,
+      "image": "P046.png"
+    },
+    {
+      "id": "P047",
+      "chapter": "第四章 · 干预",
+      "text": "12:17，她听到一声闷响，然后是刹车声、尖叫声。",
+      "visible_chars": 20,
+      "start": 239.767,
+      "end": 244.5,
+      "duration": 4.733,
+      "image": "P047.png"
+    },
+    {
+      "id": "P048",
+      "chapter": "第四章 · 干预",
+      "text": "她跑出去，看到小陈的电动车倒在十字路口中央，一辆渣土车停在旁边。小陈躺在地上，头盔滚到三米外。",
+      "visible_chars": 42,
+      "start": 244.5,
+      "end": 254.048125,
+      "duration": 9.548125,
+      "image": "P048.png"
+    },
+    {
+      "id": "P049",
+      "chapter": "第四章 · 干预",
+      "text": "他死了。",
+      "visible_chars": 3,
+      "start": 254.048125,
+      "end": 254.767,
+      "duration": 0.718875,
+      "image": "P049.png"
+    },
+    {
+      "id": "P050",
+      "chapter": "第四章 · 干预",
+      "text": "归期的预告没有变。",
+      "visible_chars": 8,
+      "start": 254.767,
+      "end": 256.6,
+      "duration": 1.833,
+      "image": "P050.png"
+    },
+    {
+      "id": "P051",
+      "chapter": "第四章 · 干预",
+      "text": "但林昭注意到一件事：预告上写的是“交通事故”，没有写具体时间。而小陈死的时间是12:17，不是12:15。",
+      "visible_chars": 44,
+      "start": 256.6,
+      "end": 266.267,
+      "duration": 9.667,
+      "image": "P051.png"
+    },
+    {
+      "id": "P052",
+      "chapter": "第四章 · 干预",
+      "text": "她干预了，但只改变了时间，没有改变结果。",
+      "visible_chars": 17,
+      "start": 266.267,
+      "end": 270.0,
+      "duration": 3.733,
+      "image": "P052.png"
+    },
+    {
+      "id": "P053",
+      "chapter": "第五章 · 代价",
+      "text": "11月2日，归期发了一条让林昭浑身发抖的预告。",
+      "visible_chars": 21,
+      "start": 270.0,
+      "end": 274.267,
+      "duration": 4.267,
+      "image": "P053.png"
+    },
+    {
+      "id": "P054",
+      "chapter": "第五章 · 代价",
+      "text": "“11月5日，09:30，你母亲会死。死因：坠楼。”",
+      "visible_chars": 18,
+      "start": 274.267,
+      "end": 278.2,
+      "duration": 3.933,
+      "image": "P054.png"
+    },
+    {
+      "id": "P055",
+      "chapter": "第五章 · 代价",
+      "text": "林昭的母亲住在另一个城市，六十三岁，退休教师，身体一直很好。",
+      "visible_chars": 26,
+      "start": 278.2,
+      "end": 284.8,
+      "duration": 6.6,
+      "image": "P055.png"
+    },
+    {
+      "id": "P056",
+      "chapter": "第五章 · 代价",
+      "text": "林昭连夜开车回去。她到了母亲家，把母亲所有的窗户都锁死，阳台门用胶带封住，甚至把母亲卧室的床挪到了客厅——远离所有窗户。",
+      "visible_chars": 53,
+      "start": 284.8,
+      "end": 296.733,
+      "duration": 11.933,
+      "image": "P056.png"
+    },
+    {
+      "id": "P057",
+      "chapter": "第五章 · 代价",
+      "text": "11月5日早上，她守在母亲身边，一步都没离开。",
+      "visible_chars": 20,
+      "start": 296.733,
+      "end": 300.967,
+      "duration": 4.234,
+      "image": "P057.png"
+    },
+    {
+      "id": "P058",
+      "chapter": "第五章 · 代价",
+      "text": "09:28，母亲说要去厨房热牛奶。林昭跟着。",
+      "visible_chars": 18,
+      "start": 300.967,
+      "end": 305.4,
+      "duration": 4.433,
+      "image": "P058.png"
+    },
+    {
+      "id": "P059",
+      "chapter": "第五章 · 代价",
+      "text": "09:29，母亲打开冰箱，拿了一盒牛奶。",
+      "visible_chars": 16,
+      "start": 305.4,
+      "end": 309.133,
+      "duration": 3.733,
+      "image": "P059.png"
+    },
+    {
+      "id": "P060",
+      "chapter": "第五章 · 代价",
+      "text": "09:30，母亲突然转过身，看着林昭，眼神平静得不像话。",
+      "visible_chars": 23,
+      "start": 309.133,
+      "end": 314.667,
+      "duration": 5.534,
+      "image": "P060.png"
+    },
+    {
+      "id": "P061",
+      "chapter": "第五章 · 代价",
+      "text": "“昭昭，妈最近总是做同一个梦。”",
+      "visible_chars": 12,
+      "start": 314.667,
+      "end": 317.227,
+      "duration": 2.56,
+      "image": "P061.png"
+    },
+    {
+      "id": "P062",
+      "chapter": "第五章 · 代价",
+      "text": "“什么梦？”",
+      "visible_chars": 3,
+      "start": 317.227,
+      "end": 317.867,
+      "duration": 0.64,
+      "image": "P062.png"
+    },
+    {
+      "id": "P063",
+      "chapter": "第五章 · 代价",
+      "text": "“梦见你爸。他说让我过去。”",
+      "visible_chars": 10,
+      "start": 317.867,
+      "end": 320.561857,
+      "duration": 2.694857,
+      "image": "P063.png"
+    },
+    {
+      "id": "P064",
+      "chapter": "第五章 · 代价",
+      "text": "林昭的心猛地一沉：“妈，你别胡思乱想。”",
+      "visible_chars": 15,
+      "start": 320.561857,
+      "end": 324.133,
+      "duration": 3.571143,
+      "image": "P064.png"
+    },
+    {
+      "id": "P065",
+      "chapter": "第五章 · 代价",
+      "text": "母亲笑了笑，端着牛奶走向客厅。林昭跟在后面，眼睛死死盯着每一扇窗户。",
+      "visible_chars": 30,
+      "start": 324.133,
+      "end": 331.133,
+      "duration": 7.0,
+      "image": "P065.png"
+    },
+    {
+      "id": "P066",
+      "chapter": "第五章 · 代价",
+      "text": "然后她看到母亲走向阳台。",
+      "visible_chars": 11,
+      "start": 331.133,
+      "end": 333.635176,
+      "duration": 2.502176,
+      "image": "P066.png"
+    },
+    {
+      "id": "P067",
+      "chapter": "第五章 · 代价",
+      "text": "阳台门是锁的。胶带还粘着。",
+      "visible_chars": 11,
+      "start": 333.635176,
+      "end": 336.19175,
+      "duration": 2.556574,
+      "image": "P067.png"
+    },
+    {
+      "id": "P068",
+      "chapter": "第五章 · 代价",
+      "text": "母亲站在阳台门前，伸手撕开了胶带。",
+      "visible_chars": 15,
+      "start": 336.19175,
+      "end": 339.767,
+      "duration": 3.57525,
+      "image": "P068.png"
+    },
+    {
+      "id": "P069",
+      "chapter": "第五章 · 代价",
+      "text": "“妈！”林昭冲上去。",
+      "visible_chars": 6,
+      "start": 339.767,
+      "end": 342.3,
+      "duration": 2.533,
+      "image": "P069.png"
+    },
+    {
+      "id": "P070",
+      "chapter": "第五章 · 代价",
+      "text": "母亲回过头，表情依然是平静的：“没事，我就是想看看外面的天。”",
+      "visible_chars": 25,
+      "start": 342.3,
+      "end": 347.69175,
+      "duration": 5.39175,
+      "image": "P070.png"
+    },
+    {
+      "id": "P071",
+      "chapter": "第五章 · 代价",
+      "text": "她拉开门。",
+      "visible_chars": 4,
+      "start": 347.69175,
+      "end": 348.5,
+      "duration": 0.80825,
+      "image": "P071.png"
+    },
+    {
+      "id": "P072",
+      "chapter": "第五章 · 代价",
+      "text": "林昭扑上去抓住母亲的胳膊。两个人摔在阳台地板上。母亲的后脑磕在了门槛上，血从发际线里渗出来。",
+      "visible_chars": 42,
+      "start": 348.5,
+      "end": 357.9,
+      "duration": 9.4,
+      "image": "P073.png"
+    },
+    {
+      "id": "P073",
+      "chapter": "第五章 · 代价",
+      "text": "林昭抱着母亲，手在发抖。母亲的呼吸还在。",
+      "visible_chars": 17,
+      "start": 357.9,
+      "end": 361.833,
+      "duration": 3.933,
+      "image": "P073.png"
+    },
+    {
+      "id": "P074",
+      "chapter": "第五章 · 代价",
+      "text": "她拨打120。",
+      "visible_chars": 6,
+      "start": 361.833,
+      "end": 362.973,
+      "duration": 1.14,
+      "image": "P074.png"
+    },
+    {
+      "id": "P075",
+      "chapter": "第五章 · 代价",
+      "text": "救护车来的时候，母亲已经昏迷了。",
+      "visible_chars": 14,
+      "start": 362.973,
+      "end": 365.633,
+      "duration": 2.66,
+      "image": "P075.png"
+    },
+    {
+      "id": "P076",
+      "chapter": "第五章 · 代价",
+      "text": "林昭跟着救护车到医院，在手术室外坐了四个小时。",
+      "visible_chars": 21,
+      "start": 365.633,
+      "end": 369.967,
+      "duration": 4.334,
+      "image": "P076.png"
+    },
+    {
+      "id": "P077",
+      "chapter": "第五章 · 代价",
+      "text": "母亲活了下来。",
+      "visible_chars": 6,
+      "start": 369.967,
+      "end": 371.2045,
+      "duration": 1.2375,
+      "image": "P077.png"
+    },
+    {
+      "id": "P078",
+      "chapter": "第五章 · 代价",
+      "text": "但归期的预告没有更新。它没有说“预告失败”，也没有修改内容。它只是沉默着，像一个从未被质疑过的预言者。",
+      "visible_chars": 44,
+      "start": 371.2045,
+      "end": 379.9,
+      "duration": 8.6955,
+      "image": "P078.png"
+    },
+    {
+      "id": "P079",
+      "chapter": "第五章 · 代价",
+      "text": "林昭盯着手机屏幕，突然意识到一件可怕的事：",
+      "visible_chars": 19,
+      "start": 379.9,
+      "end": 383.867,
+      "duration": 3.967,
+      "image": "P079.png"
+    },
+    {
+      "id": "P080",
+      "chapter": "第五章 · 代价",
+      "text": "归期说母亲会死于“坠楼”。",
+      "visible_chars": 10,
+      "start": 383.867,
+      "end": 385.984647,
+      "duration": 2.117647,
+      "image": "P080.png"
+    },
+    {
+      "id": "P081",
+      "chapter": "第五章 · 代价",
+      "text": "但母亲没有坠楼。她磕破了头，但没有从阳台掉下去。",
+      "visible_chars": 21,
+      "start": 385.984647,
+      "end": 390.6,
+      "duration": 4.615353,
+      "image": "P081.png"
+    },
+    {
+      "id": "P082",
+      "chapter": "第五章 · 代价",
+      "text": "这是第一次，预告没有完全应验。",
+      "visible_chars": 13,
+      "start": 390.6,
+      "end": 393.433,
+      "duration": 2.833,
+      "image": "P082.png"
+    },
+    {
+      "id": "P083",
+      "chapter": "第六章 · 真相",
+      "text": "11月8日，归期发来一条预告。",
+      "visible_chars": 13,
+      "start": 393.433,
+      "end": 396.3,
+      "duration": 2.867,
+      "image": "P084.png"
+    },
+    {
+      "id": "P084",
+      "chapter": "第六章 · 真相",
+      "text": "林昭看到内容的时候，手机掉在了地上。",
+      "visible_chars": 16,
+      "start": 396.3,
+      "end": 399.767,
+      "duration": 3.467,
+      "image": "P084.png"
+    },
+    {
+      "id": "P085",
+      "chapter": "第六章 · 真相",
+      "text": "“11月10日，23:59，林昭会死。死因：你自己会知道。”",
+      "visible_chars": 22,
+      "start": 399.767,
+      "end": 405.4802,
+      "duration": 5.7132,
+      "image": "P085.png"
+    },
+    {
+      "id": "P086",
+      "chapter": "第六章 · 真相",
+      "text": "两天。",
+      "visible_chars": 2,
+      "start": 405.4802,
+      "end": 406.067,
+      "duration": 0.5868,
+      "image": "P086.png"
+    },
+    {
+      "id": "P087",
+      "chapter": "第六章 · 真相",
+      "text": "林昭没有报警，没有告诉任何人。她坐在出租屋的地板上，盯着手机，脑子里一片空白。",
+      "visible_chars": 34,
+      "start": 406.067,
+      "end": 413.690833,
+      "duration": 7.623833,
+      "image": "P087.png"
+    },
+    {
+      "id": "P088",
+      "chapter": "第六章 · 真相",
+      "text": "她开始回忆。",
+      "visible_chars": 5,
+      "start": 413.690833,
+      "end": 414.8,
+      "duration": 1.109167,
+      "image": "P088.png"
+    },
+    {
+      "id": "P089",
+      "chapter": "第六章 · 真相",
+      "text": "第一次收到预告，是10月15日凌晨。那天晚上，她做了什么？",
+      "visible_chars": 25,
+      "start": 414.8,
+      "end": 420.117,
+      "duration": 5.317,
+      "image": "P088.png"
+    },
+    {
+      "id": "P090",
+      "chapter": "第六章 · 真相",
+      "text": "她想起来了。",
+      "visible_chars": 5,
+      "start": 420.117,
+      "end": 421.367,
+      "duration": 1.25,
+      "image": "P088.png"
+    },
+    {
+      "id": "P091",
+      "chapter": "第六章 · 真相",
+      "text": "那天晚上，她加完班回家，在小区门口看到一辆车失控冲向人行道。她本能地拉了一个小女孩。小女孩没事，但她的左手被车门划了一道口子。",
+      "visible_chars": 57,
+      "start": 421.367,
+      "end": 433.7,
+      "duration": 12.333,
+      "image": "P091.png"
+    },
+    {
+      "id": "P092",
+      "chapter": "第六章 · 真相",
+      "text": "那个小女孩，后来被一个男人带走了。男人穿着灰色风衣，看起来很着急，说了句“谢谢”就跑了。",
+      "visible_chars": 37,
+      "start": 433.7,
+      "end": 441.633,
+      "duration": 7.933,
+      "image": "P092.png"
+    },
+    {
+      "id": "P093",
+      "chapter": "第六章 · 真相",
+      "text": "林昭当时没在意。",
+      "visible_chars": 7,
+      "start": 441.633,
+      "end": 443.367,
+      "duration": 1.734,
+      "image": "P092.png"
+    },
+    {
+      "id": "P094",
+      "chapter": "第六章 · 真相",
+      "text": "但现在她突然想起来一件事——那个小女孩被带走的时候，回头看了她一眼。",
+      "visible_chars": 30,
+      "start": 443.367,
+      "end": 449.4,
+      "duration": 6.033,
+      "image": "P094.png"
+    },
+    {
+      "id": "P095",
+      "chapter": "第六章 · 真相",
+      "text": "那个眼神不是感激。",
+      "visible_chars": 8,
+      "start": 449.4,
+      "end": 450.957895,
+      "duration": 1.557895,
+      "image": "P094.png"
+    },
+    {
+      "id": "P096",
+      "chapter": "第六章 · 真相",
+      "text": "是恐惧。",
+      "visible_chars": 3,
+      "start": 450.957895,
+      "end": 451.542105,
+      "duration": 0.58421,
+      "image": "P094.png"
+    },
+    {
+      "id": "P097",
+      "chapter": "第六章 · 真相",
+      "text": "11月10日晚上，林昭坐在窗前，看着时钟一秒一秒地走。",
+      "visible_chars": 24,
+      "start": 451.542105,
+      "end": 456.86,
+      "duration": 5.317895,
+      "image": "P097.png"
+    },
+    {
+      "id": "P098",
+      "chapter": "第六章 · 真相",
+      "text": "23:55。",
+      "visible_chars": 4,
+      "start": 456.86,
+      "end": 457.8,
+      "duration": 0.94,
+      "image": "P097.png"
+    },
+    {
+      "id": "P099",
+      "chapter": "第六章 · 真相",
+      "text": "窗外很安静。",
+      "visible_chars": 5,
+      "start": 457.8,
+      "end": 459.044333,
+      "duration": 1.244333,
+      "image": "P097.png"
+    },
+    {
+      "id": "P100",
+      "chapter": "第六章 · 真相",
+      "text": "23:57。",
+      "visible_chars": 4,
+      "start": 459.044333,
+      "end": 460.0398,
+      "duration": 0.995467,
+      "image": "P097.png"
+    },
+    {
+      "id": "P101",
+      "chapter": "第六章 · 真相",
+      "text": "手机屏幕亮了。不是归期的通知，是一条新闻推送：“本市某小区发生入室杀人案，嫌疑人已锁定，正在逃窜。”",
+      "visible_chars": 42,
+      "start": 460.0398,
+      "end": 469.915789,
+      "duration": 9.875989,
+      "image": "P101.png"
+    },
+    {
+      "id": "P102",
+      "chapter": "第六章 · 真相",
+      "text": "配图是一张监控截图。",
+      "visible_chars": 9,
+      "start": 469.915789,
+      "end": 472.0,
+      "duration": 2.084211,
+      "image": "P104.png"
+    },
+    {
+      "id": "P103",
+      "chapter": "第六章 · 真相",
+      "text": "林昭盯着那张图，呼吸停了一拍。",
+      "visible_chars": 13,
+      "start": 472.0,
+      "end": 475.1,
+      "duration": 3.1,
+      "image": "P101.png"
+    },
+    {
+      "id": "P104",
+      "chapter": "第六章 · 真相",
+      "text": "嫌疑人穿的是灰色风衣。",
+      "visible_chars": 10,
+      "start": 475.1,
+      "end": 477.322,
+      "duration": 2.222,
+      "image": "P104.png"
+    },
+    {
+      "id": "P105",
+      "chapter": "第六章 · 真相",
+      "text": "23:58。",
+      "visible_chars": 4,
+      "start": 477.322,
+      "end": 478.211091,
+      "duration": 0.889091,
+      "image": "P104.png"
+    },
+    {
+      "id": "P106",
+      "chapter": "第六章 · 真相",
+      "text": "门锁转动的声音。",
+      "visible_chars": 7,
+      "start": 478.211091,
+      "end": 479.767,
+      "duration": 1.555909,
+      "image": "P106.png"
+    },
+    {
+      "id": "P107",
+      "chapter": "第六章 · 真相",
+      "text": "林昭没有回头。她终于明白了归期那句“死因：你自己会知道”的意思。",
+      "visible_chars": 27,
+      "start": 479.767,
+      "end": 485.662588,
+      "duration": 5.895588,
+      "image": "P097.png"
+    },
+    {
+      "id": "P108",
+      "chapter": "第六章 · 真相",
+      "text": "不是因为她会自杀。",
+      "visible_chars": 8,
+      "start": 485.662588,
+      "end": 487.2,
+      "duration": 1.537412,
+      "image": "P097.png"
+    },
+    {
+      "id": "P109",
+      "chapter": "第六章 · 真相",
+      "text": "而是因为几周前她救下的那个小女孩，是这个人杀的第一个人。而那个人，一直在找目击者。",
+      "visible_chars": 37,
+      "start": 487.2,
+      "end": 494.499667,
+      "duration": 7.299667,
+      "image": "P094.png"
+    },
+    {
+      "id": "P110",
+      "chapter": "第六章 · 真相",
+      "text": "23:59。",
+      "visible_chars": 4,
+      "start": 494.499667,
+      "end": 495.433,
+      "duration": 0.933333,
+      "image": "P111.png"
+    },
+    {
+      "id": "P111",
+      "chapter": "第六章 · 真相",
+      "text": "林昭闭上了眼睛。",
+      "visible_chars": 7,
+      "start": 495.433,
+      "end": 496.929353,
+      "duration": 1.496353,
+      "image": "P111.png"
+    },
+    {
+      "id": "P112",
+      "chapter": "第六章 · 真相",
+      "text": "手机屏幕最后一次亮起。",
+      "visible_chars": 10,
+      "start": 496.929353,
+      "end": 499.067,
+      "duration": 2.137647,
+      "image": "P112.png"
+    },
+    {
+      "id": "P113",
+      "chapter": "第六章 · 真相",
+      "text": "归期发来一条新预告：",
+      "visible_chars": 9,
+      "start": 499.067,
+      "end": 501.1,
+      "duration": 2.033,
+      "image": "P112.png"
+    },
+    {
+      "id": "P114",
+      "chapter": "第六章 · 真相",
+      "text": "“11月11日，00:00:01，一个陌生人会安装归期。”",
+      "visible_chars": 22,
+      "start": 501.1,
+      "end": 505.267,
+      "duration": 4.167,
+      "image": "P112.png"
+    },
+    {
+      "id": "P115",
+      "chapter": "第六章 · 真相",
+      "text": "“他叫周明远。”",
+      "visible_chars": 5,
+      "start": 505.267,
+      "end": 506.305462,
+      "duration": 1.038462,
+      "image": "P112.png"
+    },
+    {
+      "id": "P116",
+      "chapter": "第六章 · 真相",
+      "text": "“他会和你一样害怕。”",
+      "visible_chars": 8,
+      "start": 506.305462,
+      "end": 507.967,
+      "duration": 1.661538,
+      "image": "P112.png"
+    }
+  ]
+}

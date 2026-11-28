@@ -14,6 +14,7 @@
 
 ## 现有单集
 
+- 《高中毕业直接傍富婆》正文 v1 已完成，41 镜、6:49.900，128 条字幕按剪映小帅 1.1 倍参考节奏估时。正文与同名 SRT 在 `episodes/20261126-bangfupo/video/final/`。交付和全片检查通过。
 - `episodes/20261115-henshi/`《痕尸末世十九天》：2026-11-15已完成，172镜/14:09.5，QA全PASS；正文 `video/final/人生体验_痕尸末世十九天_正文_v2.mp4`，独立字幕 `video/srt/人生体验_痕尸末世十九天_正文_v2.srt`（估算时间轴）。
 - `episodes/20261117-tianshaonian/`《你只是很会领奖》：正文 v1 已完成，31 镜/5:11.033；MP4 + SRT 联合门禁、旁白 lint、SRT 检查及逐帧像素/CFR QA 均 PASS。时长按 4.8 字/秒估算，低于约 6 分钟目标 49 秒，未对真人配音校准。文件：`video/人生体验_你只是很会领奖_正文_v1.mp4`、`video/srt/人生体验_你只是很会领奖_正文_v1.srt`；QA：`qa/pixel_scan-v1.json`、`video/delivery-report-v1.json`。
 - `episodes/20261117-aotai/`《鳌太线凌晨进山》：正文 v1 已完成，53 镜/8:34.433；单视频流、无音频/字幕流，交付、SRT、15,433 帧解码、逐帧像素及 CFR QA 均 PASS。SRT 167 条，估算时间轴未对真人声校准；低于底稿 12–14 分钟目标，未为凑时长加无来源内容。ECC 运镜配准因计算耗时未完成，详见单集 `qa/motion-v1.md`。文件：`video/final/人生体验_鳌太线凌晨进山_正文_v1.mp4`、同目录 SRT；QA：`qa/delivery-v1.json`、`qa/pixel_scan-v1.json`、`qa/srt_qa-v1.md`。

@@ -6,8 +6,11 @@ export function initialState(c){
  return {x:r*Math.cos(a),y:r*Math.sin(a),heading:random()*TAU,phase:random()*TAU};
 }
 export function ringShape(c,id){
+ const width=Number.isInteger(c.gapCycleLayers)&&c.gapCycleLayers>1&&Number.isFinite(c.gapWidthMin)&&Number.isFinite(c.gapWidthMax)
+  ? c.gapWidthMin+(c.gapWidthMax-c.gapWidthMin)*(id%c.gapCycleLayers)/(c.gapCycleLayers-1)
+  : c.gapWidth;
  return {phase:c.phase+id*c.phasePerLayer+c.phaseWave*Math.sin(id*c.phaseFrequency),
- speed:c.angularSpeed,width:c.gapWidth};
+ speed:c.angularSpeed,width};
 }
 export function simulate(input){
  for(const key of ['width','height','fps','physicsHz','total','seed','startRadius','initialRadius','minimumRadius','spacing','thickness','ballRadius','squareSide','speed','feedSpeed','angularSpeed','gapWidth','phasePerLayer','maxDuration'])if(!Number.isFinite(input[key]))throw new Error(`设置缺少有效数值：${key}`);
@@ -15,6 +18,10 @@ export function simulate(input){
  if(!Number.isInteger(input.seed)||input.seed<0||input.seed>4294967295)throw new Error('开局编号须为 0–4294967295 的整数');
  if(input.speed<=0||input.feedSpeed<0||input.physicsHz<=0||input.fps<=0||input.maxDuration<=0)throw new Error('速度、帧率和最长时间须大于零');
  if(input.gapWidth<=0||input.gapWidth>=Math.PI*2)throw new Error('缺口宽度须在 0–360 度之间');
+ if(input.gapCycleLayers!==undefined&&(!Number.isInteger(input.gapCycleLayers)||input.gapCycleLayers<2))throw new Error('缺口开合周期须至少为 2 层');
+ if(input.gapWidthMin!==undefined&&(!Number.isFinite(input.gapWidthMin)||input.gapWidthMin<=0||input.gapWidthMin>=Math.PI*2))throw new Error('最小缺口宽度无效');
+ if(input.gapWidthMax!==undefined&&(!Number.isFinite(input.gapWidthMax)||input.gapWidthMax<=0||input.gapWidthMax>=Math.PI*2))throw new Error('最大缺口宽度无效');
+ if(input.gapWidthMin!==undefined&&input.gapWidthMax!==undefined&&input.gapWidthMin>input.gapWidthMax)throw new Error('缺口宽度区间倒置');
  if(input.startRadius<0||input.startRadius+input.ballRadius+input.thickness/2>=input.initialRadius)throw new Error('随机起点范围必须完整位于初始内圈');
  if(input.minimumRadius<=input.ballRadius+input.thickness||input.spacing<=input.thickness)throw new Error('内圈半径或层间距过小');
  const c={...input},start={x:30,y:-35,heading:0.32,phase:c.initialGapPhase};c.phase=start.phase;

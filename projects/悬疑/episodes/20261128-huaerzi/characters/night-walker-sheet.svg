@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1040" viewBox="0 0 1800 1040">
+  <rect width="1800" height="1040" fill="#d9dfe0"/>
+  <path d="M72 135H1728" stroke="#252d31" stroke-width="3" opacity=".7"/>
+  <path d="M72 135H222" stroke="#a9473f" stroke-width="8"/>
+  <text x="76" y="82" fill="#252d31" font-family="Arial, sans-serif" font-size="42" font-weight="700">夜走青年</text>
+  <text x="78" y="116" fill="#657277" font-family="Arial, sans-serif" font-size="19">人物设定 · 外形与剧情表情</text>
+  <text x="250" y="205" text-anchor="middle" fill="#252d31" font-family="Arial, sans-serif" font-size="23" font-weight="700">全身造型</text>
+<path d="M520 190V930" stroke="#657277" stroke-width="2" opacity=".45"/>
+<g transform="translate(260 690) scale(1.45)"><g fill="#d9c9af" stroke="#333c40" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g fill="#403f3d"><g transform="translate(-16.38 157.90) rotate(0) scale(-1 1)">
+      <path d="M-5.5 -3 Q0 -5 5 -2 Q8 1 12 3 L22 6 Q26 7 26 11 Q25 13 21 13 L-7 13 Q-10 12 -9 8Z"/></g><g fill="#414c4f"><path d="M-0.91 -0.73 Q1.62 29.60 -3.43 70.40 Q-3.11 79.39 -2.76 89.39 C-1.84 101.56 -2.15 141.40 -2.53 153.42
+    L-30.51 154.39 C-31.73 142.43 -34.82 102.71 -34.74 90.50 Q-35.09 80.51 -35.41 71.52 Q-43.29 31.17 -42.88 0.73 Q-22.96 -30.43 -0.91 -0.73Z"/></g></g><g fill="#403f3d"><g transform="translate(16.38 157.90) rotate(0) scale(1 1)">
+      <path d="M-5.5 -3 Q0 -5 5 -2 Q8 1 12 3 L22 6 Q26 7 26 11 Q25 13 21 13 L-7 13 Q-10 12 -9 8Z"/></g><g fill="#505b5d"><path d="M42.88 0.73 Q43.29 31.17 35.41 71.52 Q35.09 80.51 34.74 90.50 C34.82 102.71 31.73 142.43 30.51 154.39
+    L2.53 153.42 C2.15 141.40 1.84 101.56 2.76 89.39 Q3.11 79.39 3.43 70.40 Q-1.62 29.60 0.91 -0.73 Q22.96 -30.43 42.88 0.73Z"/></g></g><g fill="#b4b6aa"><path d="M-28.35 -92.11 Q-30.53 -69.77 -40.96 -43.39 Q-42.14 -35.30 -41.46 -26.15 C-38.91 -19.81 -41.35 6.92 -41.31 18.95
+    L-51.08 19.63 C-52.72 7.72 -58.86 -18.42 -57.22 -25.05 Q-57.93 -35.85 -56.60 -45.59 Q-59.35 -73.82 -55.29 -95.89 Q-39.08 -113.53 -28.35 -92.11Z"/><g fill="#4e5d52"><path d="M-25.38 -91.69 Q-27.35 -69.33 -37.39 -42.89 Q-38.54 -35.17 -37.86 -26.40 C-36.06 -22.12 -37.75 -0.35 -37.71 11.68
+    L-55.66 12.94 C-57.30 1.02 -62.00 -20.30 -60.81 -24.80 Q-61.53 -35.98 -60.17 -46.09 Q-62.53 -74.27 -58.26 -96.31 Q-38.47 -117.84 -25.38 -91.69Z"/></g><circle fill="#d9c9af" cx="-46.19682864068706" cy="19.291838820042976" r="9"/></g><g fill="#d9c9af"><path d="M-11 -112 Q-15 -103 -41.70024267525487 -100 Q-48.70024267525487 -99 -45.70024267525487 -84
+    Q-34.64136867417276 -45 -37.64136867417276 -10 Q-39.64136867417276 8 -10 12 Q7 16 34.64136867417276 8 Q40.64136867417276 1 36.64136867417276 -16
+    Q33.64136867417276 -44 45.70024267525487 -85 Q48.70024267525487 -97 42.70024267525487 -99
+    Q15 -104 11 -112 Z"/></g><g transform="translate(0.06,0)"></g><g transform="skewX(0)">
+    <path fill="#647264" d="M-12 -111 Q-22 -108 -50.70024267525487 -101 Q-55.70024267525487 -93 -50.70024267525487 -74 L-43.64136867417276 17 Q0 24 44.64136867417276 17 L49.70024267525487 -79 Q55.70024267525487 -98 42.70024267525487 -101 L12 -111Z"/>
+    <g transform="translate(1.341247035250043 0) scale(0.9995065603657316 1)">
+    <path fill="#c1ad80" d="M-12 -110 Q0 -103 12 -110 L3 -71Z"/>
+    <path fill="#879598" stroke-width="1.8" d="M-15 -109 L-10 -113 L6 -73 L1 -65 L-19 -99Z M13 -112 L20 -105 L8 -72 L1 -65Z"/>
+    <path fill="none" stroke="#49585b" stroke-width="2" d="M3 -69 L4 19"/>
+    <g fill="#bbac8d" stroke-width="1"><circle cx="8" cy="-52" r="2.3"/><circle cx="8" cy="-29" r="2.3"/><circle cx="8" cy="-6" r="2.3"/></g>
+    </g>
+    
+    <path fill="none" stroke="#49585b" stroke-width="2" d="M-41.64136867417276 11 Q1 17 42.64136867417276 11"/>
+  </g><g transform="translate(0.06,0)">
+    <path d="M-11 -139 L-11 -112 Q0 -103 11 -112 L11 -139Z"/>
+    <g transform="translate(0 -152) scale(.62)" stroke="#26282a" stroke-width="5" stroke-linejoin="round">
+    <path fill="#d9d2c2" d="M-58 -47 Q-55 -96 0 -96 Q55 -96 58 -47 L58 2 Q66 4 61 16 Q59 22 55 22 Q49 62 12 69 Q0 73 -12 69 Q-49 62 -55 22 Q-65 17 -62 5 L-58 2Z"/>
+    <path fill="#343a3e" d="M-59 -3 Q-68 -64 -40 -86 Q-21 -104 8 -101 Q49 -101 59 -67 Q64 -49 60 -17 L51 -14 L46 -48 Q10 -32 -35 -40 L-47 -21 L-49 -1Z"/>
+    <ellipse fill="#f5f0e5" cx="-28" cy="-8" rx="18" ry="20"/><ellipse fill="#f5f0e5" cx="28" cy="-8" rx="18" ry="20"/><circle fill="#25282a" stroke="none" cx="-23" cy="-9" r="5"/><circle fill="#25282a" stroke="none" cx="33" cy="-9" r="5"/><path d="M-48 -50 Q-30 -62 -12 -50 M12 -50 Q31 -62 49 -50" fill="none" stroke-width="7"/>
+    
+    <path d="M-18 34 Q0 40 18 34" fill="none" stroke="#393534" stroke-width="5" stroke-linecap="round"/>
+  </g>
+    </g><g fill="#d9c9af"><path d="M55.29 -95.89 Q59.35 -73.82 56.60 -45.59 Q57.93 -35.85 57.22 -25.05 C58.86 -18.42 52.72 7.72 51.08 19.63
+    L41.31 18.95 C41.35 6.92 38.91 -19.81 41.46 -26.15 Q42.14 -35.30 40.96 -43.39 Q30.53 -69.77 28.35 -92.11 Q39.08 -113.53 55.29 -95.89Z"/><g fill="#647264"><path d="M58.26 -96.31 Q62.53 -74.27 60.17 -46.09 Q61.53 -35.98 60.81 -24.80 C62.00 -20.30 57.30 1.02 55.66 12.94
+    L37.71 11.68 C37.75 -0.35 36.06 -22.12 37.86 -26.40 Q38.54 -35.17 37.39 -42.89 Q27.35 -69.33 25.38 -91.69 Q38.47 -117.84 58.26 -96.31Z"/></g><circle fill="#d9c9af" cx="46.19682864068706" cy="19.291838820042976" r="9"/></g></g></g>
+<text x="260" y="982" text-anchor="middle" fill="#252d31" font-family="Arial, sans-serif" font-size="21">短深发 · 暗绿外套 · 深色长裤</text>
+<text x="1110" y="205" text-anchor="middle" fill="#252d31" font-family="Arial, sans-serif" font-size="23" font-weight="700">表情设定</text>
+<path d="M568 248H792V530H568Z" fill="#e9edeb" stroke="#aab4b6" stroke-width="2"/>
+<g transform="translate(680 600) scale(1.55)"><g transform="translate(0 -152) scale(.62)" stroke="#26282a" stroke-width="5" stroke-linejoin="round">
+    <path fill="#d9d2c2" d="M-58 -47 Q-55 -96 0 -96 Q55 -96 58 -47 L58 2 Q66 4 61 16 Q59 22 55 22 Q49 62 12 69 Q0 73 -12 69 Q-49 62 -55 22 Q-65 17 -62 5 L-58 2Z"/>
+    <path fill="#343a3e" d="M-59 -3 Q-68 -64 -40 -86 Q-21 -104 8 -101 Q49 -101 59 -67 Q64 -49 60 -17 L51 -14 L46 -48 Q10 -32 -35 -40 L-47 -21 L-49 -1Z"/>
+    <ellipse fill="#f5f0e5" cx="-28" cy="-8" rx="18" ry="20"/><ellipse fill="#f5f0e5" cx="28" cy="-8" rx="18" ry="20"/><circle fill="#25282a" stroke="none" cx="-23" cy="-9" r="5"/><circle fill="#25282a" stroke="none" cx="33" cy="-9" r="5"/><path d="M-48 -50 Q-30 -62 -12 -50 M12 -50 Q31 -62 49 -50" fill="none" stroke-width="7"/>
+    
+    <path d="M-18 34 Q0 40 18 34" fill="none" stroke="#393534" stroke-width="5" stroke-linecap="round"/>
+  </g></g>
+<text x="680" y="574" text-anchor="middle" fill="#252d31" font-family="Arial, sans-serif" font-size="22">放松</text>
+<path d="M843 248H1067V530H843Z" fill="#e9edeb" stroke="#aab4b6" stroke-width="2"/>
+<g transform="translate(955 600) scale(1.55)"><g transform="translate(0 -152) scale(.62)" stroke="#26282a" stroke-width="5" stroke-linejoin="round">
+    <path fill="#d9d2c2" d="M-58 -47 Q-55 -96 0 -96 Q55 -96 58 -47 L58 2 Q66 4 61 16 Q59 22 55 22 Q49 62 12 69 Q0 73 -12 69 Q-49 62 -55 22 Q-65 17 -62 5 L-58 2Z"/>
+    <path fill="#343a3e" d="M-59 -3 Q-68 -64 -40 -86 Q-21 -104 8 -101 Q49 -101 59 -67 Q64 -49 60 -17 L51 -14 L46 -48 Q10 -32 -35 -40 L-47 -21 L-49 -1Z"/>
+    <ellipse fill="#f5f0e5" cx="-28" cy="-8" rx="18" ry="20"/><ellipse fill="#f5f0e5" cx="28" cy="-8" rx="18" ry="20"/><circle fill="#25282a" stroke="none" cx="-23" cy="-9" r="5"/><circle fill="#25282a" stroke="none" cx="33" cy="-9" r="5"/><path d="M-48 -50 Q-30 -62 -12 -50 M12 -50 Q31 -62 49 -50" fill="none" stroke-width="7"/>
+    <path d="M-48 -52 Q-30 -36 -12 -45 M12 -45 Q31 -36 49 -52" fill="none" stroke-width="7"/>
+    <path d="M-18 36 Q0 28 18 36" fill="none" stroke="#393534" stroke-width="5" stroke-linecap="round"/>
+  </g></g>
+<text x="955" y="574" text-anchor="middle" fill="#252d31" font-family="Arial, sans-serif" font-size="22">开始警觉</text>
+<path d="M1118 248H1342V530H1118Z" fill="#e9edeb" stroke="#aab4b6" stroke-width="2"/>
+<g transform="translate(1230 600) scale(1.55)"><g transform="translate(0 -152) scale(.62)" stroke="#26282a" stroke-width="5" stroke-linejoin="round">
+    <path fill="#d9d2c2" d="M-58 -47 Q-55 -96 0 -96 Q55 -96 58 -47 L58 2 Q66 4 61 16 Q59 22 55 22 Q49 62 12 69 Q0 73 -12 69 Q-49 62 -55 22 Q-65 17 -62 5 L-58 2Z"/>
+    <path fill="#343a3e" d="M-59 -3 Q-68 -64 -40 -86 Q-21 -104 8 -101 Q49 -101 59 -67 Q64 -49 60 -17 L51 -14 L46 -48 Q10 -32 -35 -40 L-47 -21 L-49 -1Z"/>
+    <ellipse fill="#f5f0e5" cx="-28" cy="-8" rx="20" ry="23"/><ellipse fill="#f5f0e5" cx="28" cy="-8" rx="20" ry="23"/><circle fill="#25282a" stroke="none" cx="-23" cy="-8" r="5"/><circle fill="#25282a" stroke="none" cx="33" cy="-8" r="5"/><path d="M-48 -57 Q-30 -66 -12 -57 M12 -57 Q31 -66 49 -57" fill="none" stroke-width="6"/>
+    
+    <ellipse cx="0" cy="38" rx="11" ry="16" fill="#393534"/>
+  </g></g>
+<text x="1230" y="574" text-anchor="middle" fill="#252d31" font-family="Arial, sans-serif" font-size="22">惊恐</text>
+<path d="M1393 248H1617V530H1393Z" fill="#e9edeb" stroke="#aab4b6" stroke-width="2"/>
+<g transform="translate(1505 600) scale(1.55)"><g transform="translate(0 -152) scale(.62)" stroke="#26282a" stroke-width="5" stroke-linejoin="round">
+    <path fill="#d9d2c2" d="M-58 -47 Q-55 -96 0 -96 Q55 -96 58 -47 L58 2 Q66 4 61 16 Q59 22 55 22 Q49 62 12 69 Q0 73 -12 69 Q-49 62 -55 22 Q-65 17 -62 5 L-58 2Z"/>
+    <path fill="#343a3e" d="M-59 -3 Q-68 -64 -40 -86 Q-21 -104 8 -101 Q49 -101 59 -67 Q64 -49 60 -17 L51 -14 L46 -48 Q10 -32 -35 -40 L-47 -21 L-49 -1Z"/>
+    <ellipse fill="#f5f0e5" cx="-28" cy="-8" rx="18" ry="20"/><ellipse fill="#f5f0e5" cx="28" cy="-8" rx="18" ry="20"/><circle fill="#25282a" stroke="none" cx="-23" cy="-9" r="5"/><circle fill="#25282a" stroke="none" cx="33" cy="-9" r="5"/><path d="M-48 -50 Q-30 -62 -12 -50 M12 -50 Q31 -62 49 -50" fill="none" stroke-width="7"/>
+    
+    <ellipse cx="0" cy="37" rx="8" ry="11" fill="#393534"/>
+  </g></g>
+<text x="1505" y="574" text-anchor="middle" fill="#252d31" font-family="Arial, sans-serif" font-size="22">僵在原地</text>
+<text x="680" y="835" fill="#657277" font-family="Arial, sans-serif" font-size="19">同一张脸随剧情从轻松转为恐惧；不使用夸张怪物化五官。</text>
+</svg>
