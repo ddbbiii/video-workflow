@@ -64,9 +64,7 @@ def visible(text: str) -> str:
 
 def main() -> None:
     paragraphs = json.loads((EP / "story/narration_paragraphs.json").read_text(encoding="utf-8"))
-    retimed_cues = EP / "story/retimed_voice_cues.json"
-    cue_source = retimed_cues if retimed_cues.is_file() else EP / "story/actual_voice_cues.json"
-    cues = json.loads(cue_source.read_text(encoding="utf-8"))
+    cues = json.loads((EP / "story/actual_voice_cues.json").read_text(encoding="utf-8"))
     if len(paragraphs) != len(BEATS):
         raise ValueError(f"Expected {len(BEATS)} visual beats for {len(paragraphs)} narration paragraphs")
 

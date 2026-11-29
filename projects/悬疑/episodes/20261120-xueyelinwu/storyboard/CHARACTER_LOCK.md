@@ -7,4 +7,4 @@
 - 大孙 / `sun`，B 档，本集新建。参考 `image/anchors/sun.png`。适用镜头 S01、S02、S06、S10。One Chinese male university senior, 22, tallest of the three, long face and swept black fringe, faded ochre winter parka and charcoal pants, dark hiking boots.
 - 守林人 / `keeper`，B 档，本集新建。参考 `image/anchors/keeper.png`。适用镜头 S05、S06、S08、S09、S10、S19、S20、S21、S23。One elderly Chinese man, 68, weathered angular face, left eye clouded closed with old knife scar down left cheek, cropped grey hair, faded charcoal padded coat, burgundy cloth scarf, dark work trousers.
 
-叙述者角色总表与裁格见 `assets/悬疑/characters/narrator-20261120-xueyelinwu/`。林中有积雪与湿痕，进屋后积雪融化。场景试生看服装色块、体型与发型连续。
+角色总表与镜头参考按本集定妆锁定。林中有积雪与湿痕，进屋后积雪融化。场景试生看服装色块、体型与发型连续。

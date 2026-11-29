@@ -12,6 +12,7 @@
 - `shared/`：工具、工作流、运行时、GPU 队列、交换与工作目录。
 - `indexes/`：线路、文档、资产索引。
 - `todos/`：全部线路和共用事项的统一待办入口。
+- `testing/`：第三方技术站的试用记录、测试方案和验收规则，入口见 [`testing/README.md`](testing/README.md)。
 
 ## 交付口径（2026-11-14 起）
 
@@ -29,4 +30,4 @@
 
 历史规则、旧片头/TTS/烧录工具链归档在仓库旁：`../video-archive/20261114-body-only/`。默认不读，只有用户点名才恢复。
 
-根目录规范包含 `projects/`、`assets/`、`rules/`、`indexes/`、`shared/`、`todos/` 和本文件。完整职责见 `indexes/DIRECTORY_STRUCTURE.md`。
+根目录规范包含 `projects/`、`assets/`、`rules/`、`indexes/`、`shared/`、`todos/`、`testing/` 和本文件。完整职责见 `indexes/DIRECTORY_STRUCTURE.md`。

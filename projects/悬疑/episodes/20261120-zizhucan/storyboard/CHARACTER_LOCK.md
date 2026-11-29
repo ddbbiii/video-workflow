@@ -1,6 +1,6 @@
 # 人物锁定
 
-复用检查：现有REUSE_POOL两位主角为14岁男孩及8岁女孩，硬条件年龄不符；本集新建成人角色。
+本集角色独立定妆，不调用其他集的角色参考。
 
 A 陈默32岁：image/anchors/chen-front.png、side/back/face；整集不老化。
 B 老周32岁：image/anchors/zhou.png；S04起日常；S13起疲劳；S16起左脚踝伤。

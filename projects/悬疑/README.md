@@ -4,7 +4,7 @@
 
 当前选材入口：[`planning/CURRENT.md`](planning/CURRENT.md)。2026-11-19 用户已废弃全部旧的未开做故事，旧候选与旧 shortlist 不再作为制作输入；归档见 [`archive/未开做故事废弃-20261119/README.md`](archive/未开做故事废弃-20261119/README.md)。
 
-人物定妆与动画执行唯一规范：[悬疑人物动画工作流](../../rules/悬疑/animation-workflow.md)。工程位于 [`animation-workflow/`](animation-workflow/)。
+悬疑线采用图文解说。按[悬疑线规则](../../rules/悬疑/README.md#制作形式)完成定妆、静帧分镜、轻运镜和切镜，以剪映源草稿的实际旁白和字幕时间安排画面。
 
 ## 目录
 
@@ -13,7 +13,7 @@ projects/悬疑/
   README.md          本文件
   LINE_STATE.md      线路当前状态
   planning/          大纲、素材候选
-  visual-tests/      画风、滤镜、分镜切换测试
+  visual-tests/      图文生图工具及单集参考
   episodes/          正式单集
 ```
 
@@ -23,7 +23,7 @@ projects/悬疑/
 2. 读 `../../rules/shared/video-workflow.md`（最高优先级）；
 3. 读 `../../rules/悬疑/production.md`，建单集目录；
 4. 写稿前先出「故事主线大纲 + 悬念预算表 + 总字数预算」，过门禁 A；
-5. 分镜批量前锁 2×2 拼版三视图与 `storyboard/CHARACTER_LOCK.md`；
+5. 读取剪映源草稿的旁白分段和字幕时间，据此安排画面。批量制作前按本集镜头需求完成角色定妆，并在 `storyboard/CHARACTER_LOCK.md` 锁定参考；多角度或跨镜连续性需要时，再制作相应三视图；
 6. 交付范围先读 `../../rules/悬疑/delivery.md`；正文 SRT 与技术 QA 按 `../../rules/shared/srt.md`、`../../rules/shared/delivery.md`。
 
 ## 当前

@@ -5,7 +5,7 @@
 - 来源：用户确认的原创剧本《无名捷径》终修版
 - 旁白锁定：以对话中用户确认的终修版为准，落盘于 `story/script-v1.md`；68 句、1,727 可见字，lint PASS（`画面里`按原文 literal 标注）
 - 画幅：16:9；悬疑线风格使用 `rules/悬疑/visual.md` 原始风格块
-- 角色：`linxu-20261115-episode`，本集新建成年男性，复用检查见 `storyboard/REUSE_FIT_CHECK.md`
+- 角色：`linxu-20261115-episode`，本集独立定妆，角色参考与镜头范围见 `storyboard/CHARACTER_LOCK.md`
 - 视觉素材：独立 GPT 图片 API；内置/本地文生图均不作替代
 - UI 处理：导航界面、路线、时间、门禁通知均以无字抽象屏幕图形表达，具体文字和轨迹在后期确定性合成
 - 分镜数据：`storyboard/SHOT_PLAN.json`；比例预检 E/M/C = 12/24/12（25/50/25%）

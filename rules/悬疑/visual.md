@@ -6,11 +6,11 @@
 
 ## 一、口径（一页判据）
 
-**低饱和破败调查漫画空间 + 成熟简化赛璐璐人物。**
+**低饱和破败调查漫画空间 + 成熟简化的哑光二维人物。**
 
 - 调查漫画：画面是"证据—空间—人"的关系图，不是电影剧照。观众看的是"哪儿不对劲"，不是"拍得多好看"。
 - 破败：旧、用旧、有损耗；**不做废墟化**。
-- 赛璐璐：平涂色块、硬边阴影、干净线稿、比例成熟；不是写实、不是厚涂插画、不是 3D。
+- 人物：低复杂度的大形体、清晰深色轮廓、哑光平面和少量硬边明暗；保留成人比例与可读表演，不做写实皮肤、厚涂或 3D。
 
 三个不许：
 
@@ -30,22 +30,26 @@
 `STYLE_POS`：
 
 ```text
-desaturated graphic-novel panel, mature simplified cel-shaded anime characters, flat color
-blocks with hard-edged cel shadows, clean ink linework, cold grey-blue palette, one
-controlled warm practical light, ordinary Chinese urban interior or street, worn and
-lived-in surfaces, legible horror staging, clear foreground subject and evidence prop,
-slightly off-center composition, deep focus, layered foreground occlusion in wide shots,
-volumetric dust in cold window light, 16:9
+desaturated graphic-suspense illustration, mature adult 2D characters with simplified
+low-complexity forms, clean dark contours with restrained line-weight variation, matte
+flat color planes with only one or two broad hard-edged shadow values, minimal facial
+marking and generous uninterrupted negative space, cool pale-grey and charcoal palette
+with dirty ivory surfaces and one restrained muted accent color, quiet psychological
+horror mood, ordinary Chinese urban interior or street, worn and lived-in surfaces,
+legible horror staging, clear foreground subject and evidence prop, slightly off-center
+composition, deep focus, layered foreground occlusion in wide shots, 16:9
 ```
 
 `STYLE_NEG`：
 
 ```text
 photograph, photorealistic, 3d render, cgi, live action, film still, cinematic still,
-35mm, shallow depth of field, bokeh, motion blur, glossy skin, hyperreal texture,
-clean new building, spotless, pristine, showroom, symmetrical centered hero shot,
-chibi, big eyes, text, letters, numbers, labels, watermark, UI, logo, gore, monster,
-jump-scare face
+35mm, shallow depth of field, bokeh, motion blur, glossy skin, realistic skin texture,
+painted gradients, painterly brushwork, dense micro-detail, fine tessellation, individual
+hair strands, cosmetic glamour, fancy eyelashes, anime glamour, chibi, big eyes, cute,
+robot hardware, physical mask rim, mask straps, mask fasteners, empty black face holes, clean new building,
+spotless, pristine, showroom, symmetrical centered hero shot, text, letters, numbers,
+labels, watermark, UI, logo, gore, monster, jump-scare face
 ```
 
 **正向提示词禁词**（出现即改写）：`photoreal`、`photographic`、`cinematic`、`film still`、`movie still`、`35mm`、`bokeh`、`shallow depth of field`、`hyperreal`、`3d render`、`CG`、`semi-realistic`、`painterly`、`matte painting`、`concept art`、`glossy`。
@@ -55,8 +59,9 @@ jump-scare face
 `CEL_BOOST`（含人物、手部或近景时，追加在 `STYLE_POS` 之后）：
 
 ```text
-2D cel animation key visual, flat unshaded color areas, hard-edged shadow shapes,
-no gradients on fabric or walls, clean black linework, anime screencap
+matte 2D graphic illustration, simplified adult facial construction, broad uninterrupted
+planes, crisp dark contour marks, one or two quiet hard-edged shadow shapes, sparse
+readable facial details, no glossy rendering
 ```
 
 组合规则：
@@ -65,7 +70,9 @@ no gradients on fabric or walls, clean black linework, anime screencap
 - 含人物、手部、证据特写：`STYLE_POS` + `CEL_BOOST` + 本镜内容；
 - GPT 图片 API **没有独立负向参数**：`STYLE_NEG` 以 `Avoid: ...` 追加在整条正向末尾，一次生成一条 prompt。
 
-2026-11-12 校准：`dkl2` 空镜是动漫背景美术、破败足；人物镜加 `CEL_BOOST` 后达到赛璐璐（见 `shared/image-api/runs/20261112-133807-style-calib/`）。
+2026-11-29 更新：人物画法以 `assets/悬疑/styles/character-style-04-mask.png` 为视觉锚点，使用低复杂度哑光平面、宽阔留白、简化面部和少量大明暗。图中具体眼部与表情不作为所有角色的共同造型。该图仅用于二维静帧画风参考，不引入 3D 建模或动画流程。
+
+面具女补充参考：[模型外观预览](../../assets/悬疑/styles/character-mask-woman-model-reference.webp)与[原型正面定妆图](../../assets/悬疑/styles/character-mask-woman-prototype.png)。模型图用于观察角色轮廓和配色，画面表现仍以二维锚点为准。
 
 ## 三、破败（每镜都要写）
 
@@ -210,123 +217,25 @@ corridor light from behind, face not visible
 - 复核观众是否只是旁观人物吃惊，还是已经感到自己正被注视、困住、追近或面临损失；具体体验由本集剧情决定，不机械套用抓腕、鬼影或某一动作。
 - 交付前按两点目检：不读文案是否已有压迫与不安；读文案后能否立即对应具体异常。若仍像普通交流或只有冷色，重做相关画面。
 
-## 六、人物一致性（三视图前置，2026-11-08 强化）
+## 六、单集角色定妆与连续性
 
-原则：**一致性靠参考图驱动，不靠文字描述**。三视图只是标准角度锚点，不是保险；每次生成必须喂同一套锚点图。
+角色按每集剧情独立设计和生图，不维护跨集角色库，不登记复用候选，也不为节省生图次数复用其他集的角色。每集角色参考集中放在 `projects/悬疑/episodes/<episode>/image/anchors/`，由该集 `storyboard/CHARACTER_LOCK.md` 指定。
 
-**赛璐璐是硬约束**：人物必须是平涂色块 + 硬边阴影 + 干净线稿；服装块面化（大色块 + 少量褶线），不做布料微纹理。即使只露背影、手或剪影，也必须带 `character_id` 与锚点图。
+批量生图前完成本集角色锁定表，明确角色身份、年龄、体态、发型、服装、关键道具、出现镜头和对应参考图。主角及需要跨镜连续的配角按镜头需要生成足够的正面、侧面、背面或面部参考。参考图数量、格式和补图次数按实际画面要求决定，不设为省成本的硬上限。
 
-**硬前置：主角三视图与 `CHARACTER_SPEC.md` 未锁定，不得进入批量生图/生视频。** 配角按档位处理，不要求全套。
+每个含角色的正式镜头都使用本集对应角色参考，提示词与 `manifest.character_ids` 使用本集角色标识。试生确认脸型、发型、服装、体态和画风与本集设定一致后再继续批量。出现漂移时补充或重做本集参考，直到画面满足要求。
 
-### 6.0 默认精简档（2026-11-08 二次收窄）
+跨集边界：
 
-- 主角默认 **1 张 2×2 角色拼版**：左上正面全身、右上侧面全身（90°）、左下背面全身、右下正面面部特写；一次生成，按 `rules/shared/image-grid-generation.md` 裁格（内缩 3–4 px），得到 `front` / `side` / `back` / `face` 四张。
-- 面部特写不单独生成；拼版面部格不够用时，从正面格裁切放大，仍不够才单补 1 张。
-- 拼版内任一格漂移，只单补该格（用正面格做参考），不整版重抽；每资产整版最多重抽 2 次，单格补图最多 2 次。
-- B 档门槛提高到 **≥5 镜、与主角同框、或承担证据/关键动作**；只建 **1 张正面或 3/4 参考**，不要求正+侧两张；每角色最多 2 次生成。
-- 批量前选**前 3 个含主角的正式分镜**兼作试生（尽量覆盖正面、侧面、同框），不额外调用；只看锚点是否漂移，漂移就回修锚点再继续。
-- 跨集复用主角只建一次；后续集只做状态变体（换装/受伤/湿身/年龄）1 张，最多 2 次。
-- 预计增量：新建主角 + 1 个 B 档约 **2–4 次**；+2 个 B 档约 **3–6 次**；复用主角 **0–2 次**（无变化 0，状态变体 1–2）；复用主角 + 1 个 B 档约 **1–4 次**。完整档只在 6.1 例外时使用。
-
-### 6.1 分级与前置
-
-| 档 | 适用 | 必须维护 | 前置 |
-|---|---|---|---|
-| A 主角 | 每集叙事核心、跨集出现 | 默认 1 张 2×2 拼版三视图（正/侧/背/面部四格）+ 固定提示词段 + `CHARACTER_SPEC.md`；表情/服装变体按需；完整档仅按 6.1 例外 | 拼版与面部格锁定后才可批量 |
-| B 重要配角 | 本集 ≥5 镜、与主角同框、或承担证据/关键动作 | 1 张正面或 3/4 参考 + 固定提示词段 | 首次批量前确认，不要求三视图 |
-| C 一次性 | 只出现 1–2 场、不承担连续性 | 不建资产，同批次生成，靠提示词约束 | 无 |
-
-- 完整档（独立正/侧/背 + 单独面部特写）只用于：脸是剧情关键、大量特写、或拼版连续两次不合格；需在 `CHARACTER_SPEC.md` 写理由并经用户确认。
-- 主角每集都要有锁定资产；新建主角按本节建，跨集复用同一角色沿用同一 `character_id`，不重画；
-- 首个新建主角建成后，在 `CHARACTER_SPEC.md` 标 `series-reusable` 候选；后续每单按 6.6 判契合度，不自动复用；
-- 配角是否升级按“出现镜数 / 是否与主角同框 / 是否承担证据”判断，不按戏份感觉；
-- 换装、受伤、湿身、年龄变化建 `state` 变体，不覆盖基础三视图。
-
-### 6.2 三视图规格
-
-- **默认 2×2 拼版**：左上正面全身、右上侧面全身（90°）、左下背面全身、右下正面面部特写；四格同一角色、同一比例、同一站姿、同一服装与发型；素底（深灰或浅灰）；无文字、编号、边框、水印、UI；不裁成半身。
-- 每格写独立文案（正面/侧面/背面/面部），符合 `rules/shared/image-grid-generation.md`；不把“三视图”三个字当布局说明丢给模型。
-- 一次生成后按 2×2 裁格（内缩 3–4 px）得到 `front.png` / `side.png` / `back.png` / `face.png`；`three-view.png` 保留拼版原图。
-- 拼版内任一格漂移，只单补该格（用正面格做参考），不整版重抽；面部特写优先从拼版裁切放大，不够再单补。
-- 完整档（仅 6.1 例外）：三张独立全身 + 面部特写，同一提示词与参考链；侧/背优先用正面图做参考生成，不靠纯文字重抽。
-- 面部特写：正面、平光，锁眼型、眉形、鼻梁、唇形、发际线、痣/疤。
-
-### 6.3 资产与登记
-
-`assets/悬疑/characters/<character_id>/`，随目录一份 `CHARACTER_SPEC.md`，至少登记：
-
-- `character_id`、姓名、档位、适用故事/集；
-- 人物设定：身份/职业/城市/年代、性格、说话方式、固定服装逻辑、随身物、可用/禁用故事类型；
-- 复用：`reuse-policy: soft`、`reuse-mode: face-only / same-person`、`reused-in`、`portrayed-as`、每次契合度判定结果；
-- 固定提示词段（中/英）、负面词；
-- 模型、seed、参考图路径、LoRA 名称与权重（如有）；
-- 批准日期、批准人、复用范围（`episode-only` / `series-reusable`）；
-- 禁止漂移项：发型、发际线、眼型、眉形、鼻梁、唇形、体型、服装主色与领口/袖口、鞋、配饰、痣/疤；
-- 变体列表（表情、服装、受伤/湿身等 state）。
-
-### 6.4 每集锁定与核对
-
-- 剧本锁定后、批量生图前，落 `storyboard/CHARACTER_LOCK.md`：`character_id` / 档位 / 来源（新建或复用自哪集）/ 出现镜号 / 服装状态 / 参考图路径；
-- 每个含角色的镜头提示词必须引用 `character_id` 与锚点；manifest 增 `character_ids`；
-- 批量前选**前 3 个含主角的正式分镜**兼作试生（尽量覆盖正面、侧面、同框），不额外生成；通过再铺量，任一镜脸型/发型/服装/体型漂移，回修锚点，不带病批量；
-- 整版重抽 ≤2 次，单格补图 ≤2 次；超限改用裁切、局部修或换表现方式，不无限重抽；
-- 三视图锚点确认后再批量生产，锚点未过不铺量；
-- 成片抽查：同一角色跨镜抽 5 帧，按 6.3 的禁止漂移项逐项核对。
-
-### 6.5 边界
-
-- 助眠线资产不自动继承为悬疑角色；需要复用时，按本线三视图重建并登记；
-- 简化赛璐璐风格对参考图更敏感（特征少、易漂移），锚点图必须比写实风更严格地锁同一张；
-- 不为“统一感”强行让不同故事共用同一张脸；角色复用范围在剧本锁定时声明；
-- 本节生效前已完成的单集不自动返工；用户点名补做时按本节建资产，不覆盖已成片。
-
-### 6.6 主角弱复用（soft reuse，2026-11-08）
-
-原则：**复用是成本优化，不是叙事强制**。新单先判断“已有主角的脸/气质能不能演这个故事的主角”；契合度高才复用，不为了省图改剧本、改年龄/性别/职业，也不强行让每集同一张脸。
-
-**两种复用模式；需要复用时默认同脸复用（是否复用仍先过契合度表）**：
-
-| 模式 | 是什么 | 适用 | 记录 |
-|---|---|---|---|
-| 同脸复用（默认） | 沿用同一套三视图/脸，故事里是**新姓名/新身份**；观众不被告知是同一人 | 单元剧、不同故事、类型契合 | `reuse-mode: face-only`；`portrayed-as` 列不同角色 |
-| 同人复用 | 同一 `character_id`、同一姓名/身份，跨集连续 | 续集、系列化 | `reuse-mode: same-person`；`reused-in` |
-
-- 同脸复用是“同一演员演不同角色”，不是同一人；不建立共享宇宙、不写跨集前情；同一张脸不得在同一集或同一连续故事里同时出现两个角色。
-- 同脸不得用于“长相是谜底/双胞胎/换脸/整容”剧情；用户明确要新脸时一律新建。
-- 新单先查 `assets/悬疑/characters/REUSE_POOL.md`，逐单填 `_TEMPLATE/REUSE_FIT_CHECK.md`；通过契合度表才复用。
-
-**契合度表**：硬条件 4 条全过 + 软条件 ≥3/4 → 复用；否则新建。
-
-| 类型 | 条件 |
-|---|---|
-| 硬 1 | 性别/年龄段/体型同一档，可由同一“演员”出演 |
-| 硬 2 | 脸型/五官/气质类型一致，不靠换脸/特效/大幅化妆 |
-| 硬 3 | 世界观/年代/城市/阶层不冲突，服装逻辑能落地 |
-| 硬 4 | 故事不要求“新面孔”：没有换脸、双胞胎、整容、长相是谜底；也不要求与已出集是同一人 |
-| 软 1 | 性格/说话方式可兼容（能演） |
-| 软 2 | 职业/身份不需要改脸就能成立 |
-| 软 3 | 与已出集不撞名、不撞关系、不产生时间线矛盾 |
-| 软 4 | 观众不会误认成另一个已知角色；会误认就换装/换发型/换气质，仍不行则新建 |
-
-上表用于**同脸复用**；同人复用是续集，按同一身份/时间线连续性判断，不套硬 4。
-
-**一票否决**：故事核心依赖主角外貌/身份秘密；需要不同年龄/性别；与已出集同名不同人；用户明确要新脸。
-
-**复用集的做法**：
-
-- 不新建三视图；直接用 `assets/悬疑/characters/<id>/three-view.png` 与 `face.png`；
-- 换姓名/身份只改 `CHARACTER_SPEC.md` 的 `portrayed-as` 和服装/发型 state，不做新脸；
-- 无换装/状态变化：0 张新图；有换装/发型/受伤/湿身：只做 1 张 `state/` 或 `costume/` 变体，最多 2 次；
-- `CHARACTER_LOCK.md` 标 `reused`、`reuse-mode`、`source_episode`；`CHARACTER_SPEC.md` 的 `reused-in` / `portrayed-as` 追加本集；
-- 变体脸漂移时用基础拼版做参考修，不重画整套。
-
-**不复用时**：新建 `character_id` 和 2×2 拼版，不改旧角色的基础图；旧角色保留，供以后契合的故事复用。
-
-**成本**：复用主角 0–2 次/集（无变化 0，换装 1–2），新建 2–4 次/集；B 档另计 1–2 次/人。
+- 不查找或维护共享角色池；不沿用其他集的脸、三视图、角色设定或角色提示词。
+- 不创建全局 `CHARACTER_SPEC.md`、复用适配表或角色资产登记。
+- 角色在同一集内需要连续时，继续使用该集已锁定的参考；续集也按当集需求重新设计、定妆。
+- 单集图像和角色锁定材料归属于对应单集。完成该集交付后，按工作区清理规则处理无生产用途的中间材料。
+- 不为统一感强行让不同故事共用同一张脸；其他线路资产也不自动继承为悬疑角色。
 
 ## 七、技术约定与通道
 
-**复用项**（细节回历史共享真源 `../shared/visual-production-tech-legacy.md`，不复制）：三镜法、镜头分类与尾帧延长、镜头组合白名单、图生视频与推拉分工、生图约定（含 2×2 裁格内缩 3–4 px）、manifest 字段。
+**复用项**（细节回历史共享真源 `../shared/visual-production-tech-legacy.md`，不复制）：三镜法、静帧运镜白名单、生图约定（含 2×2 裁格内缩 3–4 px）、manifest 字段。
 
 **执行件**：推拉/平移一律走 `shared/camera-motion/camera_motion.py`（浮点亚像素、帧数精确），禁止 ffmpeg `zoompan`；motion plan 过 `shared/camera-motion/validate_plan.py`。
 
@@ -334,7 +243,7 @@ corridor light from behind, face not visible
 
 - 路由唯一事实源：`shared/image-api/channel-policy.json`；当前 `v9-dklb-only`：所有生产图片和网格请求统一使用 `dkl-b`（2048×1152）；`new2`、`old` 和其他通道不自动调用。
 - 角色锚点按 `channel-policy.json` 的镜头级轮询分配；关键角色先做小样验收，禁止路由到已退役通道。证据、手部、推近 >6% 用 single；环境与人物全身/中景用 2×2。
-- 赛璐璐稳定性按 `dkl-b` 批量前 6 镜画风小样门禁验收；尺寸断言只判技术合格，不判风格。
+- 人物画法稳定性按 `dkl-b` 批量前 6 镜画风小样门禁验收；尺寸断言只判技术合格，不判风格。
 - 记录：manifest 增 `channel`、`attempts`、`qa`、`fallback_from`、`fact`（抽检可读性用）；交付报告出通道构成。
 
 **本地文生图禁用（2026-11-12 用户指令）**：ComfyUI / Qwen-Image / Z-Image / 内置 Codex 出图一律不得用于分镜、试生、风格测试或兜底。原因：本地模型没有赛璐璐锚点约束，2026-11-12 两集用 Qwen-Image 2512 全量出图，风格直接漂成照片/半写实。
@@ -342,13 +251,13 @@ corridor light from behind, face not visible
 ## 八、风格资产
 
 - 旧 SDXL LoRA 已归档到 `../video-archive/20261117-retired-assets/assets/悬疑/styles/rainnight/`；与现用图片 API 不兼容，**不再用于生产**。
-- 风格锚点：以 2026-11-10 已验收的赛璐璐资产为准，例 `assets/悬疑/characters/zhouxu-20261110-pool/three-view.png`；2026-11-12 两集不作为风格基准。
-- 每个新故事可新建主角；长期复用的角色再单独立规范。
+- 风格锚点：以 `assets/悬疑/styles/character-style-04-mask.png` 为准；它对应 `04-mask` 原始提示词提炼出的低复杂度哑光二维人物画法。
+- 各集角色按本集剧情独立设计与定妆，不建立跨集角色规范或角色库。
 
 ## 九、验收（人工）
 
-- **风格**：抽 3 帧盲测，并与锚点图并排看；不像赛璐璐或不够破败 → 整集重抽，不逐镜打补丁。
-- **人物**：同一角色跨镜抽 5 帧，按 §6.3 的禁止漂移项核对；主角三视图未锁定的集不得进入验收。
+- **风格**：抽 3 帧盲测，并与 `assets/悬疑/styles/character-style-04-mask.png` 并排看；人物若出现照片皮肤、厚涂纹理、过度细节或 3D 光泽，整集重抽，不逐镜打补丁。
+- **人物**：同一角色跨镜抽 5 帧，按本集 `CHARACTER_LOCK.md` 与参考图核对；锁定信息或参考图未完成的镜头不得进入批量验收。
 - **画面**：闪烁、跳变、漂移、变形、穿帮按助眠线标准检查。
 - **可读性**：抽 3 帧给不了解剧情的人看，能否说出画面里有什么物件、在哪里、和谁有关。
 - **序列可读性**（2026-11-15）：按 3–4 镜一组抽看，能否读出"这是哪 → 人在干什么 → 他看到了什么"；单帧不问"他在干什么"（会让铺垫镜背锅）。

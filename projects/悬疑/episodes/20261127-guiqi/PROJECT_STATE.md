@@ -5,5 +5,5 @@
 - 带片头草稿采用「恐怖主题」组合预设。剪映保存文件中的正文字幕与旁白均从 8.133 秒开始，草稿总时长 516.100 秒。片头两句朗读由用户在剪映中手动生成。
 - 正文画面、字幕和旁白整体后移至片头结束。正文画面 116 段，使用 95 张静帧，字幕 169 条，旁白淡入 50 毫秒、淡出 120 毫秒。独立正文 SRT 从零起算。
 - WeftCut 对齐工程位于 `video/归期｜音画对齐`。时间线检查有一条约 1 秒的短字幕提示。
-- 正文开场两镜已制成 [二维动画样片](video/dynamic/character-animation/guiqi-awakening-20261127-guiqi.mp4)，4.875 秒、1920×1080、24 fps、无音轨。造型与动作见 [开场定妆和分镜](storyboard/CHARACTER_LOCK.md)。动态镜头等待审核，剪映草稿仍使用原画面。
+- 正文图文画面按[静帧分镜清单](story/picture_plan.json)和[实际旁白时间轴](story/timeline_actual.json)排布，独立字幕见[正文 SRT](subtitles/actual_voice.srt)，林昭外观见[图文定妆](storyboard/CHARACTER_LOCK.md)。
 - 本集交付停在剪映草稿，视频导出留给用户。

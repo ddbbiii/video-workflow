@@ -5,16 +5,23 @@ from __future__ import annotations
 import json
 import shutil
 import sys
+from copy import deepcopy
 from datetime import datetime
 from pathlib import Path
+from uuid import uuid4
 
 from PIL import Image, ImageOps
+
+sys.path.insert(0, str(Path.home() / ".codex/skills/jianying-draft-align/scripts"))
+from draft_codec import _decrypt_b64
 
 EP = Path(__file__).resolve().parents[1]
 USER_DATA = Path.home() / "Movies/JianyingPro/User Data"
 DRAFTS_ROOT = USER_DATA / "Projects/com.lveditor.draft"
 DRAFT_NAME = sys.argv[1] if len(sys.argv) > 1 else "悬疑_空灶_恐怖主题整合_v1"
+SOURCE_DRAFT_NAME = sys.argv[2] if len(sys.argv) > 2 else "11月27日 (1)"
 DRAFT_DIR = DRAFTS_ROOT / DRAFT_NAME
+SOURCE_DRAFT_DIR = DRAFTS_ROOT / SOURCE_DRAFT_NAME
 PRESET_JSON = USER_DATA / "Presets/Combination/Presets/恐怖主题/preset_draft/draft_content.json"
 SOURCE_SUBDRAFTS = DRAFTS_ROOT / "悬疑-归期/subdraft"
 INTRO_DIR = EP / "image/intro/v1"
@@ -83,6 +90,65 @@ def build_cover(source: Path, destination: Path) -> None:
     with Image.open(source) as image:
         thumbnail = ImageOps.fit(image.convert("RGB"), (320, 180), method=Image.Resampling.LANCZOS)
     thumbnail.save(destination, quality=88)
+
+
+def copy_source_voice_and_captions(data: dict, intro_offset: int) -> tuple[int, int, int]:
+    project = json.loads((SOURCE_DRAFT_DIR / "Timelines/project.json").read_bytes())
+    timeline_id = project["main_timeline_id"]
+    source_path = SOURCE_DRAFT_DIR / "Timelines" / timeline_id / "draft_info.json"
+    source = _decrypt_b64(source_path.read_bytes())
+    source_tracks = [deepcopy(track) for track in source["tracks"]
+                     if track.get("type") in {"audio", "text"} and track.get("segments")]
+    if not any(track["type"] == "audio" for track in source_tracks):
+        raise ValueError(f"源草稿没有配音轨：{SOURCE_DRAFT_NAME}")
+    if not any(track["type"] == "text" for track in source_tracks):
+        raise ValueError(f"源草稿没有字幕轨：{SOURCE_DRAFT_NAME}")
+
+    source_materials = source["materials"]
+    audio_materials = {item["id"]: item for item in source_materials.get("audios", [])}
+    for track in source_tracks:
+        track["id"] = str(uuid4()).upper()
+        for segment in track["segments"]:
+            segment["id"] = str(uuid4()).upper()
+            target = segment.setdefault("target_timerange", {})
+            target["start"] = target.get("start", 0) + intro_offset
+
+    for track in source_tracks:
+        if track.get("type") != "audio":
+            continue
+        for segment in track["segments"]:
+            material = audio_materials.get(segment.get("material_id"))
+            if not material or material.get("type") != "text_to_audio":
+                raise ValueError("源配音轨包含无法保真复制的音频素材")
+            filename = Path(material.get("path", "")).name
+            wav_path = SOURCE_DRAFT_DIR / "textReading" / filename
+            if not wav_path.is_file():
+                raise FileNotFoundError(f"找不到源配音素材：{wav_path}")
+            material["path"] = str(wav_path)
+
+    existing_ids = {
+        item["id"]
+        for values in data["materials"].values() if isinstance(values, list)
+        for item in values if isinstance(item, dict) and item.get("id")
+    }
+    copied_material_ids = {
+        item["id"]
+        for values in source_materials.values() if isinstance(values, list)
+        for item in values if isinstance(item, dict) and item.get("id")
+    }
+    collision = existing_ids.intersection(copied_material_ids)
+    if collision:
+        raise ValueError(f"源素材 ID 与预设素材冲突：{next(iter(collision))}")
+
+    for key, values in source_materials.items():
+        if not isinstance(values, list) or not values:
+            continue
+        data["materials"].setdefault(key, []).extend(deepcopy(values))
+    data["tracks"].extend(source_tracks)
+
+    voice_segments = sum(len(track["segments"]) for track in source_tracks if track["type"] == "audio")
+    caption_segments = sum(len(track["segments"]) for track in source_tracks if track["type"] == "text")
+    return voice_segments, caption_segments, source["duration"]
 
 
 def main() -> None:
@@ -157,6 +223,9 @@ def main() -> None:
         child_start += duration
     master["duration"] = total_duration
 
+    voice_segments, caption_segments, source_duration = copy_source_voice_and_captions(data, total_duration)
+    data["duration"] = total_duration + source_duration
+
     for entry in data["materials"].get("drafts", []):
         child = entry["draft"]
         child_id = child["id"]
@@ -186,6 +255,8 @@ def main() -> None:
 
     target_content.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"draft": DRAFT_NAME, "preset": "恐怖主题", "intro_seconds": total_duration / 1_000_000,
+                      "source_draft": SOURCE_DRAFT_NAME, "voice_segments": voice_segments,
+                      "caption_segments": caption_segments, "body_duration_seconds": source_duration / 1_000_000,
                       "segments": ["kitchen", "boundary", "title"],
                       "effects_preserved": ["轻故障干扰", "变色梦核", "负片频闪 II"]}, ensure_ascii=False))
 

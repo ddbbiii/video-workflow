@@ -1,6 +1,8 @@
-# 视觉测试
+# 图文生图工具与参考
 
-风格与镜头测试目录。人物二维动画工程已迁至 [`../animation-workflow/`](../animation-workflow/)，流程唯一规范见 [`rules/悬疑/animation-workflow.md`](../../../rules/悬疑/animation-workflow.md)。
+制作要求见 [悬疑线视觉规则](../../../rules/悬疑/visual.md)。
 
-- `20261107-gpt-style/`：GPT image API（`gpt-image-2.5-sunburst`，2048×1152）四格画风测试，四个关键画面（冷开场病历、冰箱、医院、同意书）。脚本见 `gen_grid.py`。
-- `20261107-filter-transition/`：滤镜 B+ 与分镜切换测试，27.9 秒、1080p24、无声；含无片头版、四档静帧对比、字幕字号对比、参考封面。素材为已删除的 23-47 验证片静帧，只作镜头/滤镜测试，不代表《病历对不上》的最终画风。
+- [生图辅助脚本](20261114-pilot-8shots/gen_pilot.py)供《归期》《空灶》等单集脚本导入。
+- [多嘴造型参考](20261119-creature-directions/07-dreadful-face-mouths.png)供《她只会叫我开门》生图使用。
+- [《第四位守塔人》日记和监控样例](20261123-flannan-diary-layout/)包含单集生图使用的[灯室母版](20261123-flannan-diary-layout/lamp-room.png)。
+- [生图通道评估](20261115-220020-old-dklb-new2/ASSESSMENT.md)记录 dkl-b 的选型依据。
