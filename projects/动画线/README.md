@@ -8,4 +8,4 @@
 - [六场画面对照](visual-tests/roll-call-contact.jpg)
 - [细黑眼缝造型对照](visual-tests/stickman-eye-slits.png)
 
-本机独立 Git 工程位于 `claude-stickman-shorts/`。上游基线与试验提交放在工程自己的 Git 历史中。
+Remotion 源码已并入本项目的 [`claude-stickman-shorts/`](claude-stickman-shorts/README.md)，直接随工作区版本管理。上游许可证与原工程说明保留在源码目录内。

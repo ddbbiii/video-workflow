@@ -111,3 +111,15 @@ __pycache__/
 !/assets/shared/audio/
 !/assets/shared/audio/老吴/
 !/assets/shared/audio/老吴/**
+
+# 嵌入到工作区项目中的生产音频和演示视频
+!/projects/动画线/claude-stickman-shorts/assets/
+!/projects/动画线/claude-stickman-shorts/assets/**
+!/projects/动画线/claude-stickman-shorts/public/audio/
+!/projects/动画线/claude-stickman-shorts/public/audio/**
+!/projects/Three.js/video-short-animation/**/audio/
+!/projects/Three.js/video-short-animation/**/audio/**
+!/projects/Three.js/video-short-animation/**/qa/
+!/projects/Three.js/video-short-animation/**/qa/**
+!/projects/动画线/claude-stickman-shorts/**/*.wav
+!/projects/动画线/claude-stickman-shorts/**/*.mp4

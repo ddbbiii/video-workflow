@@ -1,0 +1,298 @@
+[
+  {
+    "index": 1,
+    "text": "旧楼值班室里，林岚把门反锁。",
+    "startMs": 0,
+    "endMs": 2400,
+    "startFrame": 0,
+    "endFrame": 72
+  },
+  {
+    "index": 2,
+    "text": "走廊的灯闪了两下，周远从楼梯间冲进来。",
+    "startMs": 2600,
+    "endMs": 5000,
+    "startFrame": 78,
+    "endFrame": 150
+  },
+  {
+    "index": 3,
+    "text": "他喘着气说：“外面有人在找我。”",
+    "startMs": 5200,
+    "endMs": 7600,
+    "startFrame": 156,
+    "endFrame": 228
+  },
+  {
+    "index": 4,
+    "text": "林岚问：“谁？”",
+    "startMs": 7800,
+    "endMs": 10100,
+    "startFrame": 234,
+    "endFrame": 303
+  },
+  {
+    "index": 5,
+    "text": "周远摊开手，掌心躺着一把铜钥匙。",
+    "startMs": 10300,
+    "endMs": 13000,
+    "startFrame": 309,
+    "endFrame": 390
+  },
+  {
+    "index": 6,
+    "text": "“你刚才掉在楼下的。”",
+    "startMs": 13200,
+    "endMs": 15800,
+    "startFrame": 396,
+    "endFrame": 474
+  },
+  {
+    "index": 7,
+    "text": "林岚盯着他：“我今天没下楼。”",
+    "startMs": 16000,
+    "endMs": 18400,
+    "startFrame": 480,
+    "endFrame": 552
+  },
+  {
+    "index": 8,
+    "text": "周远把钥匙递过去，她犹豫了一下才接。",
+    "startMs": 18600,
+    "endMs": 21100,
+    "startFrame": 558,
+    "endFrame": 633
+  },
+  {
+    "index": 9,
+    "text": "钥匙刚离开他的手，门外响起三下敲门声。",
+    "startMs": 21300,
+    "endMs": 23500,
+    "startFrame": 639,
+    "endFrame": 705
+  },
+  {
+    "index": 10,
+    "text": "两个人同时回头。",
+    "startMs": 23800,
+    "endMs": 25800,
+    "startFrame": 714,
+    "endFrame": 774
+  },
+  {
+    "index": 11,
+    "text": "门外有人说：“周远，开门，是我。”",
+    "startMs": 26100,
+    "endMs": 28400,
+    "startFrame": 783,
+    "endFrame": 852
+  },
+  {
+    "index": 12,
+    "text": "林岚压低声音：“你认识门外的人？”",
+    "startMs": 28700,
+    "endMs": 31100,
+    "startFrame": 861,
+    "endFrame": 933
+  },
+  {
+    "index": 13,
+    "text": "周远摇头，慢慢举起两只空手。",
+    "startMs": 31400,
+    "endMs": 33600,
+    "startFrame": 942,
+    "endFrame": 1008
+  },
+  {
+    "index": 14,
+    "text": "门把手忽然往下压，锁舌发出轻响。",
+    "startMs": 33900,
+    "endMs": 36200,
+    "startFrame": 1017,
+    "endFrame": 1086
+  },
+  {
+    "index": 15,
+    "text": "林岚把钥匙藏到身后，示意周远别出声。",
+    "startMs": 36500,
+    "endMs": 38900,
+    "startFrame": 1095,
+    "endFrame": 1167
+  },
+  {
+    "index": 16,
+    "text": "门外又传来周远的声音：“林岚，快开门。”",
+    "startMs": 39200,
+    "endMs": 41500,
+    "startFrame": 1176,
+    "endFrame": 1245
+  },
+  {
+    "index": 17,
+    "text": "林岚看着眼前的周远，他没有张嘴。",
+    "startMs": 41800,
+    "endMs": 44000,
+    "startFrame": 1254,
+    "endFrame": 1320
+  },
+  {
+    "index": 18,
+    "text": "门缝下面，慢慢滑进来一张照片。",
+    "startMs": 44300,
+    "endMs": 46600,
+    "startFrame": 1329,
+    "endFrame": 1398
+  },
+  {
+    "index": 19,
+    "text": "照片上，两个人正站在这间值班室里。",
+    "startMs": 46900,
+    "endMs": 49200,
+    "startFrame": 1407,
+    "endFrame": 1476
+  },
+  {
+    "index": 20,
+    "text": "拍照的人，显然就在门外。",
+    "startMs": 49500,
+    "endMs": 51800,
+    "startFrame": 1485,
+    "endFrame": 1554
+  },
+  {
+    "index": 21,
+    "text": "周远突然扑向钥匙，林岚侧身躲开。",
+    "startMs": 52100,
+    "endMs": 54600,
+    "startFrame": 1563,
+    "endFrame": 1638
+  },
+  {
+    "index": 22,
+    "text": "两人撞上桌角，钥匙掉在地上。",
+    "startMs": 54900,
+    "endMs": 57300,
+    "startFrame": 1647,
+    "endFrame": 1719
+  },
+  {
+    "index": 23,
+    "text": "门把手转得更快，门板开始向里晃。",
+    "startMs": 57600,
+    "endMs": 60000,
+    "startFrame": 1728,
+    "endFrame": 1800
+  },
+  {
+    "index": 24,
+    "text": "周远用肩膀抵住门，林岚弯腰捡钥匙。",
+    "startMs": 60300,
+    "endMs": 62600,
+    "startFrame": 1809,
+    "endFrame": 1878
+  },
+  {
+    "index": 25,
+    "text": "门外的人轻声说：“别让她拿到钥匙。”",
+    "startMs": 62900,
+    "endMs": 65200,
+    "startFrame": 1887,
+    "endFrame": 1956
+  },
+  {
+    "index": 26,
+    "text": "周远转头看她，抵门的手松了一下。",
+    "startMs": 65500,
+    "endMs": 67800,
+    "startFrame": 1965,
+    "endFrame": 2034
+  },
+  {
+    "index": 27,
+    "text": "林岚抓住他的袖子，把他往后拉。",
+    "startMs": 68100,
+    "endMs": 70500,
+    "startFrame": 2043,
+    "endFrame": 2115
+  },
+  {
+    "index": 28,
+    "text": "门缝里伸进一只手，摸索着地上的照片。",
+    "startMs": 70800,
+    "endMs": 73200,
+    "startFrame": 2124,
+    "endFrame": 2196
+  },
+  {
+    "index": 29,
+    "text": "林岚举起钥匙，对准门锁，手却停住了。",
+    "startMs": 73500,
+    "endMs": 76000,
+    "startFrame": 2205,
+    "endFrame": 2280
+  },
+  {
+    "index": 30,
+    "text": "周远低声说：“门外那个，才是我。”",
+    "startMs": 76300,
+    "endMs": 78600,
+    "startFrame": 2289,
+    "endFrame": 2358
+  },
+  {
+    "index": 31,
+    "text": "走廊灯灭了，门外的敲门声突然停止。",
+    "startMs": 78900,
+    "endMs": 81400,
+    "startFrame": 2367,
+    "endFrame": 2442
+  },
+  {
+    "index": 32,
+    "text": "黑暗里，值班室的门锁自己转了一圈。",
+    "startMs": 81700,
+    "endMs": 84200,
+    "startFrame": 2451,
+    "endFrame": 2526
+  },
+  {
+    "index": 33,
+    "text": "林岚握紧钥匙，周远伸手挡在她身前。",
+    "startMs": 84500,
+    "endMs": 87000,
+    "startFrame": 2535,
+    "endFrame": 2610
+  },
+  {
+    "index": 34,
+    "text": "门开了一条缝，两个人同时向后退。",
+    "startMs": 87300,
+    "endMs": 90000,
+    "startFrame": 2619,
+    "endFrame": 2700
+  },
+  {
+    "index": 35,
+    "text": "门外传来林岚的声音：“周远，轮到你开门了。”",
+    "startMs": 90300,
+    "endMs": 93000,
+    "startFrame": 2709,
+    "endFrame": 2790
+  },
+  {
+    "index": 36,
+    "text": "她看向自己的手，钥匙已经不见了。",
+    "startMs": 93300,
+    "endMs": 96000,
+    "startFrame": 2799,
+    "endFrame": 2880
+  },
+  {
+    "index": 37,
+    "text": "周远身后的门，正缓缓合上。",
+    "startMs": 96300,
+    "endMs": 99000,
+    "startFrame": 2889,
+    "endFrame": 2970
+  }
+]
