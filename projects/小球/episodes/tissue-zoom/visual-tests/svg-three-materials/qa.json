@@ -1,0 +1,50 @@
+{
+  "svg": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 300,
+    "durationSeconds": 10,
+    "codecs": [
+      "h264"
+    ],
+    "audioStreams": 0,
+    "subtitleStreams": 0,
+    "fullDecode": true,
+    "uniformFrameTimes": true,
+    "sustainedBlack": [],
+    "sustainedWhite": []
+  },
+  "three": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 300,
+    "durationSeconds": 10,
+    "codecs": [
+      "h264"
+    ],
+    "audioStreams": 0,
+    "subtitleStreams": 0,
+    "fullDecode": true,
+    "uniformFrameTimes": true,
+    "sustainedBlack": [],
+    "sustainedWhite": []
+  },
+  "comparison": {
+    "width": 2176,
+    "height": 1920,
+    "fps": 30,
+    "frames": 300,
+    "durationSeconds": 10,
+    "codecs": [
+      "h264"
+    ],
+    "audioStreams": 0,
+    "subtitleStreams": 0,
+    "fullDecode": true,
+    "uniformFrameTimes": true,
+    "sustainedBlack": [],
+    "sustainedWhite": []
+  }
+}

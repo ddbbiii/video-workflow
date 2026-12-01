@@ -10,11 +10,10 @@ video/
   indexes/
   shared/
   todos/
-  testing/
   README.md
 ```
 
-根目录只允许以上七个目录和 `README.md`。`testing/` 专门存放第三方技术站试用资料，不存放各线路的视觉测试工程。不得在根目录保留运行时、缓存、归档、交换、临时目录或兼容别名。
+根目录只允许以上六个目录和 `README.md`。线路技术试验保存在对应的 `projects/<线路>/` 内。不得在根目录保留运行时、缓存、归档、交换、临时目录或兼容别名。
 
 隐藏目录 `.git/`、`.acl-reports/`、`.codex-memory/`、`.workbuddy/` 属工具与审计。`work/` 为既存过渡目录（2026-11-10 起），任务结束后并入 `shared/work/`；`FindCity_AI_Photo_Library/` 与其 `.7z` 为非视频线照片库，去留待定。除这些之外不得新增根级目录。
 
@@ -26,7 +25,6 @@ video/
 - `indexes/`：只存目录真源、线路/资产索引、迁移和核验报告等入口文档，不存执行脚本或生产资产。
 - `shared/`：共用工具、工作流、运行时、模型、缓存、交换目录与临时工作区。
 - `todos/`：所有线路及共用事项的待办唯一真源；总入口 `todos/README.md`。
-- `testing/`：第三方技术站试用记录、测试方案和验收规则；总入口 `testing/README.md`。
 - 根 `README.md`：工作区总入口并链接本目录真源。
 
 ## 单集目录

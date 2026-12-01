@@ -1,0 +1,22 @@
+{
+  "name": "tissue-zoom-svg",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.24.0",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "preview": "remotion studio src/index.tsx --no-open",
+    "render": "remotion render src/index.tsx TissueZoom tissue-zoom.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --color-space=bt709 --image-format=jpeg --jpeg-quality=96 --concurrency=1 --muted --overwrite"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.539",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.539"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "5.9.3"
+  }
+}

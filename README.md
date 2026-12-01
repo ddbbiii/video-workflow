@@ -12,7 +12,6 @@
 - `shared/`：工具、工作流、运行时、GPU 队列、交换与工作目录。
 - `indexes/`：线路、文档、资产索引。
 - `todos/`：全部线路和共用事项的统一待办入口。
-- `testing/`：第三方技术站的试用记录、测试方案和验收规则，入口见 [`testing/README.md`](testing/README.md)。
 
 ## 交付口径（2026-11-14 起）
 
@@ -26,8 +25,8 @@
 - 不落成品库、不写成品卡、不登记索引。
 - 规则见 [`rules/shared/delivery.md`](rules/shared/delivery.md)、[`rules/shared/srt.md`](rules/shared/srt.md)；流程见 [`rules/shared/video-workflow.md`](rules/shared/video-workflow.md)。
 
-当前维护线路为悬疑、小球、人生体验、萌宠。新设的 [猎奇讲解线](projects/猎奇讲解/README.md) 已保留 Remotion 技术样片，等用户提供新选题。各线状态见 [线路索引](indexes/LINE_INDEX.md)。退役线路（助眠解说、原「猎奇」、音乐线、抖音特效）与外卖之谜、potato-grow-test 已归档到 `shared/archive/`，不再维护。
+当前维护线路为悬疑、小球、人生体验、萌宠。[动画线](projects/动画线/README.md) 已登记为独立技术方案，采用火柴人骨架与 Remotion。[Three.js 项目](projects/Three.js/README.md) 与动画线并列进行技术验证，采用二维角色与三维场景。[猎奇讲解线](projects/猎奇讲解/README.md) 已保留 Remotion 技术样片，等待新选题。各线状态见 [线路索引](indexes/LINE_INDEX.md)。退役线路和冻结的技术试验见 [归档索引](indexes/ARCHIVED_LINES.md)。
 
 历史规则、旧片头/TTS/烧录工具链归档在仓库旁：`../video-archive/20261114-body-only/`。默认不读，只有用户点名才恢复。
 
-根目录规范包含 `projects/`、`assets/`、`rules/`、`indexes/`、`shared/`、`todos/`、`testing/` 和本文件。完整职责见 `indexes/DIRECTORY_STRUCTURE.md`。
+根目录规范包含 `projects/`、`assets/`、`rules/`、`indexes/`、`shared/`、`todos/` 和本文件。完整职责见 `indexes/DIRECTORY_STRUCTURE.md`。

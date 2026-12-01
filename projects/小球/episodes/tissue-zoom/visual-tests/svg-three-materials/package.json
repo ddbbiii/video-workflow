@@ -1,0 +1,24 @@
+{
+  "name": "tissue-svg-three-materials",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "preview": "remotion studio src/index.tsx --no-open --gl=angle",
+    "render:svg": "remotion render src/index.tsx SvgMaterials svg.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --color-space=bt709 --image-format=jpeg --jpeg-quality=95 --muted --overwrite",
+    "render:three": "remotion render src/index.tsx ThreeMaterials three.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --color-space=bt709 --image-format=jpeg --jpeg-quality=95 --muted --overwrite --gl=angle --concurrency=2"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.539",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.539",
+    "three": "0.175.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/three": "0.175.0",
+    "typescript": "5.9.3"
+  },
+  "packageManager": "pnpm@11.24.0"
+}

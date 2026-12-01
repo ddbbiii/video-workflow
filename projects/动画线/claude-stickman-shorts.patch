@@ -1,0 +1,1192 @@
+diff --git a/src/kit/Stick.tsx b/src/kit/Stick.tsx
+index e55ba7b..76c2328 100644
+--- a/src/kit/Stick.tsx
++++ b/src/kit/Stick.tsx
+@@ -19,6 +19,8 @@ export interface Pose {
+ export interface Look {
+   body: string; // torso / limbs color
+   limbs?: string; // arms color if different
++  pants?: string; // alternate leg color for the pseudo-human outfit
++  buttons?: string;
+   band?: boolean; // red forearm band (YOU)
+   headlamp?: boolean;
+   bun?: boolean;
+@@ -143,10 +145,37 @@ interface StickProps {
+   lookAt?: number; // -1..1 eye shift
+   lampAngle?: number; // headlamp cone direction (0 = horizontal forward, + = down)
+   hideLegs?: boolean;
++  appearance?: "stick" | "pseudoHuman";
++  mouthOpen?: number; // 0..1 on an active speaker
++  unease?: number; // 0..1, changes the eyes and resting mouth in pseudo-human mode
++  faceAccent?: "gaze" | "smile" | "both" | "stare" | "eyeSlits";
+ }
+
++const OpenMouth: React.FC<{ x: number; y: number; radius: number; opening: number; widthScale?: number }> = ({
++  x, y, radius, opening, widthScale = 1,
++}) => {
++  const fillId = React.useId();
++  const width = radius * (0.145 + 0.06 * opening) * widthScale;
++  const depth = radius * (0.05 + 0.145 * opening);
++  const teeth = Math.min(radius * 0.045 / depth, 0.55);
++
++  return (
++    <g>
++      <defs>
++        <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
++          <stop offset={teeth} stopColor="#f0dfcb" />
++          <stop offset={teeth} stopColor="#30161b" />
++        </linearGradient>
++      </defs>
++      <path d={`M${x + width},${y} a${width},${depth} 0 0 1 ${-2 * width},0 Z`}
++        fill={`url(#${fillId})`} stroke={C.ink} strokeWidth={2.5} strokeLinejoin="round" />
++    </g>
++  );
++};
++
+ export const Stick: React.FC<StickProps> = ({
+   x, floor, hip: hipWorld, scale = 1, facing = 1, pose = STAND, reach = {}, holdF, holdB, look, eyesClosed, lookAt = 0.5, lampAngle = 0.12, hideLegs,
++  appearance = "stick", mouthOpen = 0, unease = 0, faceAccent,
+ }) => {
+   const f = facing;
+   // Hip at origin; compute feet, then lift so the lowest foot touches the floor (unless hip is pinned).
+@@ -174,22 +203,32 @@ export const Stick: React.FC<StickProps> = ({
+   const head: P = [neck[0] + Math.sin(pose.lean + tilt) * (L.neck + L.head) * f, neck[1] - Math.cos(pose.lean + tilt) * (L.neck + L.head)];
+   const r = L.head;
+   const armColor = look.limbs ?? look.body;
++  const dressed = appearance === "pseudoHuman";
++  const legColor = dressed ? look.pants ?? look.body : look.body;
+   const d = (pts: P[]) => `M${pts.map((p) => p.join(",")).join("L")}`;
++  const torsoShell = `M${neck[0] - 25},${neck[1] + 8}
++    Q${neck[0] - 46},${neck[1] + 18} ${neck[0] - 43},${neck[1] + 55}
++    L${hip[0] - 34},${hip[1] - 25} Q${hip[0]},${hip[1] + 8} ${hip[0] + 34},${hip[1] - 25}
++    L${neck[0] + 43},${neck[1] + 55} Q${neck[0] + 46},${neck[1] + 18} ${neck[0] + 25},${neck[1] + 8} Z`;
+
+-  const limb = (pts: P[], color: string, key: string, band = false) => {
++  const limb = (pts: P[], color: string, key: string, band = false, width = LIMB_W) => {
+     const [a, b, c] = pts;
+     const bandA: P = [b[0] + (c[0] - b[0]) * 0.3, b[1] + (c[1] - b[1]) * 0.3];
+     const bandB: P = [b[0] + (c[0] - b[0]) * 0.72, b[1] + (c[1] - b[1]) * 0.72];
+     return (
+       <g key={key}>
+-        <path d={d([a, b, c])} stroke={C.ink} strokeWidth={LIMB_W + INK * 2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+-        <path d={d([a, b, c])} stroke={color} strokeWidth={LIMB_W} fill="none" strokeLinecap="round" strokeLinejoin="round" />
++        <path d={d([a, b, c])} stroke={C.ink} strokeWidth={width + INK * 2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
++        <path d={d([a, b, c])} stroke={color} strokeWidth={width} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+         {band ? <path d={d([bandA, bandB])} stroke={C.alertRed} strokeWidth={LIMB_W} strokeLinecap="round" /> : null}
+       </g>
+     );
+   };
+
+   const eyeDX = (lookAt * 0.22) * r * f;
++  const strayGaze = faceAccent === "gaze" || faceAccent === "both";
++  const eyeSlits = faceAccent === "eyeSlits";
++  const fixedStare = dressed && (faceAccent === "stare" || eyeSlits);
++  const pressedMouth = faceAccent === "smile" || faceAccent === "both";
+   const lampDir = { x: Math.cos(lampAngle) * f, y: Math.sin(lampAngle) };
+   const lampP: P = [head[0] + r * 0.82 * f, head[1] - r * 0.28];
+
+@@ -203,10 +242,20 @@ export const Stick: React.FC<StickProps> = ({
+         />
+       ) : null}
+       {holdB ? <g transform={`translate(${aB[2][0]},${aB[2][1]})`}>{holdB}</g> : null}
+-      {limb(aB, armColor, "aB")}
+-      {hideLegs ? null : limb(lB, look.body, "lB")}
+-      {limb([hip, [(hip[0] + neck[0]) / 2, (hip[1] + neck[1]) / 2], neck], look.body, "torso")}
+-      {hideLegs ? null : limb(lF, look.body, "lF")}
++      {limb(aB, armColor, "aB", false, dressed ? 30 : LIMB_W)}
++      {hideLegs ? null : limb(lB, legColor, "lB", false, dressed ? 34 : LIMB_W)}
++      {dressed ? (
++        <g>
++          <path d={torsoShell} fill={look.body} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
++          <path d={`M${neck[0] - 18},${neck[1] + 9} Q${neck[0]},${neck[1] + 24} ${neck[0] + 18},${neck[1] + 9}`}
++            fill="none" stroke={look.skin ?? C.skin} strokeWidth={5} strokeLinecap="round" />
++          {[0, 1, 2].map((index) => (
++            <circle key={index} cx={neck[0] * (0.72 - index * 0.18) + 2 * f} cy={neck[1] * (0.72 - index * 0.18)} r={3.6}
++              fill={look.buttons ?? C.ink} />
++          ))}
++        </g>
++      ) : limb([hip, [(hip[0] + neck[0]) / 2, (hip[1] + neck[1]) / 2], neck], look.body, "torso")}
++      {hideLegs ? null : limb(lF, legColor, "lF", false, dressed ? 34 : LIMB_W)}
+       {look.tie ? (
+         <path d={`M${neck[0]},${neck[1] + 6} L${neck[0] - 9},${neck[1] + 30} L${neck[0] + (hip[0] - neck[0]) * 0.45},${neck[1] + (hip[1] - neck[1]) * 0.55} L${neck[0] + 9},${neck[1] + 30}Z`} fill={look.tie} stroke={C.ink} strokeWidth={3} strokeLinejoin="round" />
+       ) : null}
+@@ -217,7 +266,10 @@ export const Stick: React.FC<StickProps> = ({
+         <path d={`M${head[0] - r * 1.05 * f},${head[1] + r * 0.2} A${r * 1.12},${r * 1.12} 0 0 1 ${head[0] + r * 0.2 * f},${head[1] - r * 1.1} L${head[0] - r * 0.1 * f},${head[1] + r * 0.9}Z`} fill={look.hood} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
+       ) : null}
+       {look.bun ? <circle cx={head[0] - r * 0.15 * f} cy={head[1] - r * 1.02} r={r * 0.36} fill={look.hair ?? C.hair} stroke={C.ink} strokeWidth={INK} /> : null}
+-      <circle cx={head[0]} cy={head[1]} r={r} fill={look.skin ?? C.skin} stroke={C.ink} strokeWidth={INK} />
++      {dressed ? (
++        <ellipse cx={head[0]} cy={head[1] + r * 0.055} rx={r * 0.98} ry={r * 1.055}
++          fill={look.skin ?? C.skin} stroke={C.ink} strokeWidth={INK} />
++      ) : <circle cx={head[0]} cy={head[1]} r={r} fill={look.skin ?? C.skin} stroke={C.ink} strokeWidth={INK} />}
+       {look.bun ? (
+         <path d={`M${head[0] - r * 0.98},${head[1] - r * 0.05} A${r},${r} 0 0 1 ${head[0] + r * 0.98},${head[1] - r * 0.12} Q${head[0] + r * 0.2},${head[1] - r * 0.62} ${head[0] - r * 0.98},${head[1] - r * 0.05}Z`} fill={look.hair ?? C.hair} stroke={C.ink} strokeWidth={INK * 0.7} />
+       ) : null}
+@@ -242,10 +294,32 @@ export const Stick: React.FC<StickProps> = ({
+       ) : null}
+       {eyesClosed ? (
+         [-1, 1].map((s) => (
+-          <path key={s} d={`M${head[0] + eyeDX + s * r * 0.26 - 11},${head[1]} q11,10 22,0`} stroke={C.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
++          <path key={s} d={`M${head[0] + (fixedStare ? 0 : eyeDX) + s * r * 0.26 - 11},${head[1]} q11,10 22,0`}
++            stroke={C.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
+         ))
+       ) : (
+-        look.blankEyes
++        dressed ? [-1, 1].map((side) => {
++          const x = head[0] + side * r * 0.26;
++          const strayEye = strayGaze && side === f;
++          const y = fixedStare ? head[1] : head[1] + (side === f ? -2 * unease : unease) - (strayEye ? 4 : 0);
++          const pupilX = fixedStare ? x : x + (strayEye ? -3.8 * f : eyeDX * (1 - unease) * 0.32);
++          const eyeHeight = fixedStare ? 6.8 : 5.5 + 1.5 * unease;
++          return (
++            <g key={side}>
++              <path d={fixedStare ? `M${x - 9},${y - 14}h18` : `M${x - 11},${y - 12} Q${x},${y - 17 + 5 * unease} ${x + 10},${y - 12}`}
++                fill="none" stroke={C.ink} strokeWidth={3} strokeLinecap="round" />
++              {eyeSlits ? (
++                <path d="M-9 -2H9Q11 -2 10 0L8 3Q0 6 -8 3L-10 0Q-11 -2 -9 -2Z"
++                  transform={`translate(${x},${y + 1})`} fill={C.ink} />
++              ) : (
++                <>
++                  <ellipse cx={x} cy={y + 1} rx={10} ry={eyeHeight} fill="#ded5c5" stroke={C.ink} strokeWidth={2.2} />
++                  <circle cx={pupilX} cy={y + 1} r={fixedStare ? 3.5 : 3.5 - 1.2 * unease} fill={C.ink} />
++                </>
++              )}
++            </g>
++          );
++        }) : look.blankEyes
+           ? [-1, 1].map((s) => <circle key={s} cx={head[0] + eyeDX + s * r * 0.24} cy={head[1] + r * 0.02} r={r * 0.15} fill="#f4f6ec" stroke={C.ink} strokeWidth={4} />)
+           : [-1, 1].map((s) => <circle key={s} cx={head[0] + eyeDX + s * r * 0.24} cy={head[1] + r * 0.02} r={r * 0.105} fill={C.ink} />)
+       )}
+@@ -255,6 +329,28 @@ export const Stick: React.FC<StickProps> = ({
+           <line x1={head[0] + eyeDX - r * 0.04} y1={head[1]} x2={head[0] + eyeDX + r * 0.04} y2={head[1]} stroke={C.ink} strokeWidth={4} />
+         </g>
+       ) : null}
++      {dressed ? (
++        <g>
++          <path d={fixedStare
++            ? `M${head[0] - 3},${head[1] + r * 0.31}q3,3 6,0`
++            : `M${head[0] + r * 0.1 * f},${head[1] + r * 0.26} l${r * 0.035 * f},${r * 0.075}`}
++            fill="none" stroke={C.ink} strokeWidth={2.2} strokeLinecap="round" opacity={0.75} />
++          {mouthOpen > 0.12 ? (
++            <OpenMouth x={head[0] + (fixedStare ? 0 : r * 0.08 * f)} y={head[1] + r * 0.43}
++              radius={r} opening={Math.min(1, mouthOpen)} widthScale={fixedStare ? 1.16 : 1} />
++          ) : fixedStare ? (
++            <path d={`M${head[0] - r * 0.21},${head[1] + r * 0.48}h${r * 0.42}`}
++              fill="none" stroke={C.ink} strokeWidth={2.7} strokeLinecap="round" />
++          ) : pressedMouth ? (
++            <path d={`M${head[0] - r * 0.07 * f},${head[1] + r * 0.49}
++              q${r * 0.14 * f},${-r * 0.004} ${r * 0.30 * f},${-r * 0.026}`}
++              fill="none" stroke={C.ink} strokeWidth={2.5} strokeLinecap="round" />
++          ) : (
++            <path d={`M${head[0] - r * 0.1},${head[1] + r * 0.48} q${r * (0.18 + unease * 0.07)},${r * (0.035 + unease * 0.22)} ${r * (0.36 + unease * 0.14)},${-3 * unease}`}
++              fill="none" stroke={C.ink} strokeWidth={2.7} strokeLinecap="round" />
++          )}
++        </g>
++      ) : null}
+       {look.headlamp ? (
+         <g>
+           <path d={`M${head[0] - r * 0.99},${head[1] - r * 0.42} Q${head[0]},${head[1] - r * 0.62} ${head[0] + r * 0.99},${head[1] - r * 0.3}`} stroke="#1d1d1d" strokeWidth={15} fill="none" />
+@@ -264,7 +360,7 @@ export const Stick: React.FC<StickProps> = ({
+         </g>
+       ) : null}
+       {holdF ? <g transform={`translate(${aF[2][0]},${aF[2][1]})`}>{holdF}</g> : null}
+-      {limb(aF, armColor, "aF", look.band)}
++      {limb(aF, armColor, "aF", look.band, dressed ? 30 : LIMB_W)}
+     </g>
+   );
+ };
+diff --git a/src/pseudohuman/DoorTrial.tsx b/src/pseudohuman/DoorTrial.tsx
+new file mode 100644
+index 0000000..fa77a8f
+--- /dev/null
++++ b/src/pseudohuman/DoorTrial.tsx
+@@ -0,0 +1,118 @@
++import React from "react";
++import { useCurrentFrame } from "remotion";
++import { actingAt } from "./acting";
++import { Stick, STAND, walkTo, type Look, type Pose } from "../kit/Stick";
++import { C } from "../kit/style";
++import { Hallway, Svg } from "../sets/Sets";
++
++const Key: React.FC<{ spin?: number }> = ({ spin = 0 }) => (
++  <g transform={`rotate(${spin})`} fill="none" stroke="#f7c376" strokeWidth="9" strokeLinecap="round">
++    <path d="M-10 0h45v15m-12-15v9" />
++    <circle cx="-21" cy="0" r="12" />
++  </g>
++);
++
++const Photo: React.FC<{ slide: number }> = ({ slide }) => (
++  <g transform={`translate(${325 + 120 * slide},${1430 + 26 * Math.sin(slide * Math.PI)}) rotate(-7)`}>
++    <rect x="-37" y="-27" width="74" height="54" rx="2" fill="#e5ddc8" stroke={C.ink} strokeWidth="4" />
++    <circle cx="-14" cy="-6" r="8" fill="#7b5ac9" />
++    <circle cx="15" cy="-5" r="8" fill="#47766f" />
++    <path d="M-26 17q26-37 52 0" fill="#4b3546" />
++  </g>
++);
++
++const LIN: Look = {
++  body: "#604054", limbs: "#523749", pants: "#333039", buttons: "#9d8189",
++  skin: "#cdb1a1", bun: true, hair: "#32262c",
++};
++export const ZHOU: Look = {
++  body: "#3c5351", limbs: "#394a48", pants: "#30383b", buttons: "#7b918e",
++  skin: "#cbb4a3", shortHair: "#2c282c",
++};
++const DOUBLE: Look = { ...ZHOU, skin: "#b9b3a6" };
++
++export const DoorTrial: React.FC = () => {
++  const frame = useCurrentFrame();
++  const a = actingAt(frame);
++  const doorOpen = Math.min(0.9, a.doorOpen * 0.62) * (1 - a.shadowReturn);
++  const reveal = Math.min(1, Math.max(0, (doorOpen - 0.24) * 5));
++  const linBlink = frame % 133 >= 128;
++  const zhouBlink = frame % 181 >= 176 && a.lightsOut < 0.05;
++  const linX = 460 + 55 * a.enter - 34 * a.refuse - 138 * a.retreat - 18 * a.stumble;
++  const zhouX = 830 - 76 * a.offer - 28 * a.grab + 20 * a.stumble;
++  const keyPoint: [number, number] = [
++    650 + 150 * a.transfer - 205 * a.struggle + 175 * a.keyDropped,
++    1270 - 30 * a.transfer + 115 * a.keyDropped - 125 * a.keyAim,
++  ];
++  const keyOnGround = a.keyDropped > 0.05;
++  const keyBehindBack = a.keyHidden > 0.35;
++  const keyInLinHand = a.transfer >= 0.5 && !keyOnGround && !keyBehindBack && a.missingKey < 0.68;
++  const keyPassing = a.offer > 0.05;
++  const aim = a.keyAim * (1 - a.lightsOut);
++  const linHandTarget = keyPassing || keyOnGround
++    ? keyPoint
++    : aim > 0.05 ? [440, 1110] as [number, number] : undefined;
++  const photoVisible = a.photo > 0.04 || a.handUnderDoor > 0.5;
++  const focus = a.handle > 0.72 && a.handle < 1.8;
++  const view = focus ? "translate(540,1100) scale(1.75) translate(-365,-1110)" : "translate(-24,-440) scale(1.08)";
++  const linReach = a.lock > 0.05
++    ? { handF: [410, 1110] as [number, number] }
++    : { handF: linHandTarget, handB: a.linTalk > 0.1 ? [linX - 45, 1290 - a.linTalk * 90] as [number, number] : undefined };
++  const zhouReach = {
++    handF: a.offer > 0.08 && a.transfer < 0.95 ? [zhouX - 85, 1245] as [number, number] : [zhouX + 88 * a.bothBrace, 1270 - 130 * a.zhouTalk] as [number, number],
++    handB: a.bothBrace > 0.35 ? [zhouX - 72, 1300] as [number, number] : undefined,
++  };
++  const linPose = {
++    ...walkTo(0, -1, 150 * a.retreat, 150, { scale: 0.76 }).pose,
++    lean: 0.18 * a.take - 0.35 * a.retreat + 0.32 * a.struggle,
++    headTilt: -0.38 * a.wary + 0.18 * a.linTalk,
++  };
++  const zhouPose: Pose = {
++    ...STAND,
++    lean: 0.3 * a.grab - 0.42 * a.rush + 0.4 * a.stumble,
++    headTilt: 0.22 * a.zhouTalk - 0.24 * a.glance,
++  };
++
++  return (
++    <Svg bg="#121218">
++      <defs>
++        <clipPath id="door-opening"><rect x={160 + 410 * (1 - doorOpen * 0.78)} y="650" width="420" height="859" /></clipPath>
++        <radialGradient id="room-shadow" cx="58%" cy="48%" r="62%">
++          <stop offset="35%" stopColor="#101018" stopOpacity={0} />
++          <stop offset="100%" stopColor="#101018" stopOpacity={0.74} />
++        </radialGradient>
++      </defs>
++      <g transform={view}>
++        <Hallway num="101" shake={a.knock * 11} open={doorOpen} />
++        {reveal > 0 && (
++          <g clipPath="url(#door-opening)" opacity={reveal}>
++            <rect x="150" y="650" width="430" height="860" fill="#263032" />
++            <Stick x={508} floor={1461} scale={0.73} appearance="pseudoHuman" look={DOUBLE}
++              pose={{ ...STAND, headTilt: 0.08 }} lookAt={0} unease={1} />
++          </g>
++        )}
++        <g transform={`translate(${150 + 267 * (1 - doorOpen * 0.78) + 11 * a.knock},1110)`}>
++          <circle r="23" fill="#39261a" stroke={C.ink} strokeWidth="5" />
++          <path d="M0 0h54" transform={`rotate(${180 * a.handle})`} stroke="#d8a24e" strokeWidth="13" strokeLinecap="round" />
++        </g>
++        <Stick x={linX} floor={1465} scale={0.76} facing={1} appearance="pseudoHuman" look={LIN} mouthOpen={a.speaker === "lin" ? a.talking : 0}
++          pose={linPose}
++          eyesClosed={linBlink || a.refuse > 0.65} lookAt={0.8 - 1.8 * a.glance} reach={linReach}
++          holdF={keyInLinHand ? <Key /> : undefined} />
++        {!focus && <Stick x={zhouX} floor={1465} scale={0.76} facing={-1} appearance="pseudoHuman" look={ZHOU} mouthOpen={a.speaker === "zhou" ? a.talking : 0}
++          pose={zhouPose} eyesClosed={zhouBlink}
++          lookAt={0.75 - 1.6 * a.glance} reach={zhouReach}
++          holdF={a.transfer < 0.5 && a.offer > 0.2 ? <Key /> : undefined} />}
++        {keyBehindBack && <g transform={`translate(${linX - 15},${1325 + 18 * a.hideKey})`}><Key spin={-40 * a.hideKey} /></g>}
++        {keyOnGround && a.missingKey < 0.4 && <g transform={`translate(${keyPoint[0]},${keyPoint[1]}) rotate(${a.keyDropped * 180})`}><Key /></g>}
++        {photoVisible && <Photo slide={a.photo} />}
++        {a.handUnderDoor > 0.42 && <g transform={`translate(${300 + 60 * a.handUnderDoor},1490)`}>
++          <path d="M-70 24q35-45 74-22l40 4q18 2 10 17l-55 9q-39 19-69 16z" fill="#d2b397" stroke={C.ink} strokeWidth="6" />
++        </g>}
++        {(a.lightsOut > 0.05 || a.shadowReturn > 0.05) && <rect width="1080" height="1920" fill="#080711" opacity={Math.max(0, 0.61 * a.lightsOut - 0.43 * reveal - 0.33 * a.shadowReturn)} />}
++        {a.knock > 0.05 && <path d="M220 1060l-33-20m37 48l-45 0m42 29l-32 23" stroke="#e4c899" strokeWidth="7" opacity={a.knock} />}
++      </g>
++      <rect width="1080" height="1920" fill="url(#room-shadow)" />
++    </Svg>
++  );
++};
+diff --git a/src/pseudohuman/HeadModel.tsx b/src/pseudohuman/HeadModel.tsx
+new file mode 100644
+index 0000000..bb57b17
+--- /dev/null
++++ b/src/pseudohuman/HeadModel.tsx
+@@ -0,0 +1,71 @@
++import { useId } from "react";
++
++export const HeadModel = ({ double = false }: { double?: boolean }) => {
++  const toneId = useId();
++  const sil = double
++    ? "M109 125 C95 60 137 32 194 38 C250 32 291 71 283 129 L276 185 C270 210 260 223 258 251 C246 292 219 326 193 330 C169 329 138 293 122 254 C120 226 105 206 107 179Z"
++    : "M108 126 C98 62 136 35 192 38 C248 36 285 69 280 129 L276 176 C274 211 260 246 239 269 Q214 296 193 296 Q172 296 145 269 C122 248 110 213 108 179Z";
++  const eyeY = double ? [144, 160] : [149, 151];
++  const shadow = double ? "#65565a" : "#8f6661";
++
++  return (
++    <g strokeLinejoin="round" strokeLinecap="round">
++      <defs>
++        <linearGradient id={toneId} x2="1" y2=".42" gradientUnits="objectBoundingBox">
++          <stop stopColor={double ? "#d7c8b3" : "#dcb29a"} />
++          <stop offset=".57" stopColor={double ? "#b4a798" : "#c49a85"} />
++          <stop offset="1" stopColor={double ? "#80736d" : "#9b746b"} />
++        </linearGradient>
++      </defs>
++      <path d={double ? "M158 278l-9 54 43 34 49-31-12-55Z" : "M157 260l-9 55 44 41 49-40-13-56Z"}
++        fill={shadow} stroke="#211b20" strokeWidth="4" />
++      <path d="M111 148q-27-14-25 14 5 30 28 34m161-49q28-16 27 12-6 29-29 37"
++        fill={shadow} stroke="#211b20" strokeWidth="4" />
++      <path d="M91 157q8-5 14 11m192-11q-9-5-15 10" fill="none" stroke="#514149" strokeWidth="3" />
++      <path d={sil} fill={`url(#${toneId})`} stroke="#231c21" strokeWidth="4.5" />
++      <path d={double
++        ? "M110 177 l36 22 -14 20 30 53 26 48q-30-7-57-62l-13-44Zm166-1-41 29 14 16-22 54-27 47q35-13 56-66Z"
++        : "M111 178 l31 23 -9 18 24 42 -9 4q-25-26-37-87Zm164-1-32 25 6 21-22 39 10 2q25-26 38-87Z"}
++        fill={shadow} opacity={double ? ".8" : ".55"} />
++      <path d="M109 151C91 105 101 63 128 48c26-24 68-27 87-17 49 0 78 34 73 78l-10 46-13-32-7-27c-15 6-52 7-79-17-11 18-29 33-59 43Z"
++        fill="#28252b" stroke="#201b20" strokeWidth="4" />
++      <path d="M106 113q20-55 75-70-19 26-58 56m91-54q44 7 60 38-26-20-59-20m-80-6q-18 7-25 26"
++        fill="none" stroke="#4b4248" strokeWidth="3" />
++      {eyeY.map((y, index) => {
++        const x = index === 0 ? 150 : 232;
++        const open = double ? (index === 0 ? 11 : 6) : 7;
++        return (
++          <g key={x} transform={`translate(${x} ${y})`}>
++            <path d="M-27-5 Q-24-22 0-21 Q24-21 26-6 Q29 11 14 19 Q-15 27-27-5Z"
++              fill={shadow} opacity={double ? ".95" : ".48"} />
++            <path d="M-24-17 Q-8-28 18-23" fill="none" stroke="#3b2e33" strokeWidth={double ? "4" : "5"} />
++            <path d={`M-20 1 Q-5 ${-2 * open} 20 0 Q4 ${2 * open} -20 1Z`}
++              fill={double ? "#c2c3af" : "#e4d9c7"} stroke="#392c34" strokeWidth="2.5" />
++            <ellipse cx={double ? 1 : 3} cy={double ? 0 : 1} rx={double ? 3 : 6} ry={double ? 4 : 6}
++              fill={double ? "#302a30" : "#50413b"} />
++            {!double && <circle cx="5" cy="-1" r="1.35" fill="#f1eadb" />}
++            <path d="M-19 14 Q-4 24 13 16" fill="none" stroke="#493c45" opacity=".65" strokeWidth="1.8" />
++          </g>
++        );
++      })}
++      <path d="M188 155 l-12 39 9 9 18-4-7-8-5-33Z" fill={shadow} opacity=".7" />
++      <path d="M175 195 q5-4 9 2m11 1q6-6 10-2" fill="none" stroke="#49383d" strokeWidth="2.5" />
++      {double ? (
++        <g>
++          <path d="M148 237 Q165 238 180 240 Q218 240 239 218 Q229 255 197 260 Q169 260 148 237Z" fill="#4e3940" />
++          <path d="M151 238 Q191 249 235 221 Q224 248 195 252 Q170 253 151 238Z"
++            fill="#211c22" stroke="#261c22" strokeWidth="2" />
++          <path d="M157 241 Q195 248 231 225 Q211 244 193 246 Q170 246 157 241Z" fill="#cbc4ad" />
++          <path d="M238 218q5-8 3-16m-94 35q-9-4-9-11m35 56q28 13 46-8"
++            fill="none" stroke="#544349" strokeWidth="2.5" />
++        </g>
++      ) : (
++        <g>
++          <path d="M164 230 Q178 222 192 227 Q207 223 222 231 Q202 245 187 242 Q171 240 164 230Z" fill="#9c6e6c" />
++          <path d="M163 230 Q178 232 194 230 Q210 231 222 231" fill="none" stroke="#543e41" strokeWidth="2.5" />
++          <path d="M175 263q20 7 36-1" fill="none" stroke="#936d65" strokeWidth="3" />
++        </g>
++      )}
++    </g>
++  );
++};
+diff --git a/src/pseudohuman/README.md b/src/pseudohuman/README.md
+new file mode 100644
+index 0000000..116bfda
+--- /dev/null
++++ b/src/pseudohuman/README.md
+@@ -0,0 +1,11 @@
++# Pseudo-human appearance trial
++
++Render the independent PseudoHumanDoorTrial composition to compare an uncanny, clothed character style against the existing rig. The source cue plan and SRT are copied into this folder so the trial does not depend on files outside this repository.
++
++Stick gains an opt-in appearance="pseudoHuman" mode, mouth opening and unease controls. Defaults keep the original stick-figure appearance. Existing poses, reach targets, held props and walk cycles drive both styles.
++
++From the repository root, run:
++
++```sh
++npx remotion render src/pseudohuman/index.tsx PseudoHumanDoorTrial out/pseudohuman.mp4 --muted
++```
+diff --git a/src/pseudohuman/RollCall.tsx b/src/pseudohuman/RollCall.tsx
+new file mode 100644
+index 0000000..0259967
+--- /dev/null
++++ b/src/pseudohuman/RollCall.tsx
+@@ -0,0 +1,106 @@
++import { Composition, registerRoot, useCurrentFrame } from "remotion";
++import { Stick, STAND, walk, type Look } from "../kit/Stick";
++import { Hallway, Stairwell, Svg } from "../sets/Sets";
++import { ZHOU } from "./DoorTrial";
++
++const LIN: Look = { body: "#604054", limbs: "#523749", pants: "#333039", skin: "#cdb1a1", bun: true, hair: "#32262c" };
++const FLOOR = 1540;
++const SCENE_FRAMES = 240;
++const ease = (t: number) => {
++  const x = Math.max(0, Math.min(1, t));
++  return x * x * (3 - 2 * x);
++};
++
++const Card = ({ marked }: { marked: boolean }) => (
++  <g stroke="#17141e" strokeWidth={4}>
++    <rect x={-24} y={-17} width={48} height={34} rx={4} fill="#95aaa8" />
++    <path d="M-18 -9h23m-23 7h16m7 -11l3 11 -3 10" fill="none" />
++    {marked && <path d="M7 0l8 8" stroke="#fd685f" strokeWidth={7} />}
++  </g>
++);
++
++const Sets = ({ scene, open }: { scene: number; open: number }) => {
++  if (scene === 0) return <g transform="translate(0 37)"><Hallway num="407" open={open} /></g>;
++  if (scene === 3) return <Stairwell dark floorNum="2" />;
++  const wall = ["", "#334350", "#334c4c", "", "#273542", "#596661"][scene];
++  return <>
++    <rect width={1080} height={1920} fill={wall} />
++    <path d="M0 1520h1080v400H0z" fill="#241f29" />
++    <path d="M0 1520h1080m-750 0L143 1920m596-400 157 400" fill="none" stroke="#15141b" strokeWidth={8} />
++    {scene === 1 && <>
++      <rect x={235} y={500} width={610} height={410} rx={20} fill="#161c25" stroke="#798687" strokeWidth={10} />
++      <path d="M287 604h506m-506 96h506m-506 96h506" stroke="#6eb2a2" strokeWidth={18} strokeDasharray="67 20 210 70" />
++      <rect x={68} y={1320} width={942} height={185} fill="#665458" stroke="#191a23" strokeWidth={13} />
++    </>}
++    {scene === 2 && <>
++      {[115, 425, 735].map((x) => <g key={x} transform={`translate(${x} 960)`}>
++        <rect width={243} height={485} rx={19} fill="#879398" stroke="#25282e" strokeWidth={12} />
++        <circle cx={121} cy={235} r={84} fill="#243b46" stroke="#bdc6bc" strokeWidth={15} />
++        <path d="M46 74h50m93 0h13" stroke="#3d535a" strokeWidth={13} />
++      </g>)}
++    </>}
++    {scene === 4 && <>
++      <rect x={45} y={280} width={990} height={1040} fill="#4a4655" stroke="#191d29" strokeWidth={12} />
++      {[140, 428, 716].map((x) => <g key={x}>
++        <rect x={x} y={480} width={220} height={595} fill="#baa47a" stroke="#232633" strokeWidth={13} />
++        <g transform={`translate(${x} 485)`}>
++          <Stick x={110} floor={520} scale={0.55} look={LIN} appearance="pseudoHuman" faceAccent="eyeSlits" />
++        </g>
++        <path d={`M${x} 893h220`} stroke="#363240" strokeWidth={14} />
++      </g>)}
++      <rect x={815} y={1130} width={164} height={390} fill="#24252e" stroke="#887574" strokeWidth={8} />
++    </>}
++    {scene === 5 && <>
++      <rect x={640} y={440} width={340} height={1080} fill="#29434c" stroke="#b5bcb4" strokeWidth={18} />
++      <path d="M653 1090h313m-86-447-164 162" stroke="#98afb5" strokeWidth={9} />
++      <rect x={98} y={1115} width={426} height={400} fill="#77716c" stroke="#302d36" strokeWidth={11} />
++      <path d="M141 590h379m-379 139h379" stroke="#aeb3a0" strokeWidth={16} strokeDasharray="75 15" />
++    </>}
++  </>;
++};
++
++const RollCall = () => {
++  const frame = useCurrentFrame();
++  const scene = Math.floor(frame / SCENE_FRAMES);
++  const t = (frame % SCENE_FRAMES) / SCENE_FRAMES;
++  const enter = ease((t - 0.06) * 2.5);
++  const turn = ease((t - 0.61) * 3.3);
++  const talk = Math.max(0, Math.sin(frame * 0.55));
++  const linX = [245 + 158 * enter - 145 * turn, 340, 305 + 165 * enter, 235, 300 + 100 * enter, 325][scene];
++  const zhouX = [850, 744, 835, 550 - 145 * turn, 625 + 115 * enter, 798][scene];
++  const doubleX = [510, 510, 780 + 110 * turn, 822, 880, 560][scene];
++  const linPose = { ...walk(enter * 1.7, (scene === 0 || scene === 4) ? Math.sin(enter * Math.PI) : 0), headTilt: -0.13 * turn };
++  const present = t > 0.38 && t < 0.74;
++  const comparing = scene === 1 || scene === 2 || scene === 3;
++  const floor = scene === 3 ? 1620 : FLOOR;
++  return <Svg bg="#293040">
++    <Sets scene={scene} open={enter} />
++    <Stick x={linX} floor={floor} scale={0.94} look={LIN} pose={linPose} appearance="pseudoHuman"
++      reach={comparing && present ? { handF: [linX + 106, floor - 280] } : undefined}
++      holdF={comparing && present ? <Card marked /> : undefined}
++      mouthOpen={t > 0.15 && t < 0.33 ? talk : 0} />
++    {scene > 0 && <Stick x={zhouX} floor={scene === 5 ? floor - 65 : floor} scale={scene === 5 ? 0.77 : 0.93}
++      facing={-1} look={ZHOU} pose={{ ...STAND, lean: scene === 3 ? 0.3 * turn : 0 }}
++      appearance="pseudoHuman" mouthOpen={t > 0.29 && t < 0.46 ? talk : 0}
++      reach={scene === 5 ? { handF: [zhouX - 90, floor - 255] } : undefined}
++      holdF={scene === 5 ? <g fill="#bb966c" stroke="#272030" strokeWidth={4}>
++        <path d="M-23 -10h21l-3 24h-15zM3 -10h21l-3 24H6z" />
++      </g> : undefined} />}
++    {(scene === 0 && t > 0.2 || scene === 2 || scene === 3 || scene === 5) &&
++      <Stick x={doubleX} floor={scene === 3 ? 1135 : floor} scale={0.92} facing={-1}
++        look={scene === 5 ? ZHOU : LIN} appearance="pseudoHuman" faceAccent="eyeSlits"
++        pose={scene === 2 ? walk(turn * 2) : STAND}
++        mouthOpen={t > 0.43 && t < 0.69 ? talk : 0}
++        reach={comparing && present ? { handF: [doubleX - 105, (scene === 3 ? 1135 : floor) - 275] } : undefined}
++        holdF={comparing && present ? <Card marked={false} /> : undefined} />}
++    {scene === 2 && <path d={`M${690 - 180 * turn} ${1070 + 420 * turn}q30 29 87 26l-14 28q-51 6-85-34z`} fill="#ba5054" stroke="#442631" strokeWidth={7} />}
++    {scene === 2 && t > 0.32 && t < 0.67 && <g transform="translate(540 765) scale(4.1)">
++      <g transform="translate(-38 0)"><Card marked /></g>
++      <g transform="translate(38 0)"><Card marked={false} /></g>
++    </g>}
++    {scene === 3 && t > 0.63 && <g transform="translate(339 814) scale(4)"><Card marked /></g>}
++  </Svg>;
++};
++
++registerRoot(() => <Composition id="RollCall" component={RollCall} fps={30}
++  durationInFrames={6 * SCENE_FRAMES} width={1080} height={1920} />);
+diff --git a/src/pseudohuman/acting.ts b/src/pseudohuman/acting.ts
+new file mode 100644
+index 0000000..730b4fc
+--- /dev/null
++++ b/src/pseudohuman/acting.ts
+@@ -0,0 +1,70 @@
++import cues from "./cues.json";
++
++export const durationInFrames = cues[cues.length - 1].endFrame;
++export const fps = 30;
++
++const smooth = (value: number) => {
++  const t = Math.max(0, Math.min(1, value));
++  return t * t * (3 - 2 * t);
++};
++
++export const actingAt = (frame: number) => {
++  const cueIndex = cues.findIndex((cue) => frame >= cue.startFrame && frame < cue.endFrame);
++  const cue = cues[Math.max(0, cueIndex)];
++  const during = (cue: number, start = 0, end = 1) => {
++    const item = cues[cue - 1];
++    return smooth(((frame - item.startFrame) / (item.endFrame - item.startFrame) - start) / (end - start));
++  };
++  const pulse = (cue: number, rise = 0.05, fall = 0.82) => during(cue, rise, fall) - during(cue, 0.98, 1.08);
++  const knock = (cue: number, beats: number[]) => {
++    const local = frame - cues[cue - 1].startFrame;
++    return Math.max(0, ...beats.map((beat) => 1 - Math.abs(local - beat) / 5));
++  };
++  const speakerByCue: Record<number, "lin" | "zhou"> = {
++    3: "zhou",
++    4: "lin",
++    6: "zhou",
++    7: "lin",
++    12: "lin",
++    30: "zhou",
++  };
++  const speaker = speakerByCue[cueIndex + 1] ?? null;
++  const talking = speaker ? Math.max(0, Math.sin((frame - cue.startFrame) * 0.55)) : 0;
++  return {
++    speaker,
++    talking,
++    lock: pulse(1, 0.12, 0.65),
++    enter: during(2),
++    take: during(8, 0.12, 0.55),
++    refuse: pulse(7),
++    grab: pulse(21, 0.08, 0.5),
++    empty: during(13, 0.05, 0.75) - during(14, 0.08, 0.8),
++    rush: pulse(3, 0.0, 0.65),
++    wary: Math.max(pulse(7), pulse(11), pulse(17), pulse(19), pulse(30)),
++    shock: Math.max(pulse(17), pulse(19), pulse(30), pulse(32), pulse(35)),
++    offer: during(6, 0.08, 0.75) - during(8, 0.5, 0.85),
++    transfer: during(8, 0.12, 0.55),
++    hideKey: during(15, 0.1, 0.62),
++    keyHidden: during(15, 0.12, 0.7) - during(16, 0.08, 0.8),
++    knock: Math.max(knock(9, [13, 29, 47]), knock(11, [13]), knock(16, [22, 45])),
++    handle: Math.max(pulse(14, 0.15, 0.45), pulse(23, 0.05, 0.85), pulse(32, 0.12, 0.85), pulse(34, 0.08, 0.8)),
++    bolt: during(14, 0.15, 0.8),
++    glance: Math.max(pulse(10), pulse(18), pulse(21), pulse(24)),
++    push: during(24, 0.02, 0.52) - during(27, 0.1, 0.65),
++    struggle: Math.max(pulse(21, 0.08, 0.7), pulse(22, 0.05, 0.65)),
++    stumble: pulse(22, 0.05, 0.7),
++    keyDropped: during(22, 0.05, 0.7) - during(24, 0.05, 0.8),
++    brace: during(24, 0.08, 0.58) - during(27, 0.08, 0.75),
++    retreat: Math.max(during(27, 0.05, 0.72), during(35, 0.15, 0.78)),
++    handUnderDoor: pulse(28, 0.15, 0.68),
++    keyAim: during(29, 0.1, 0.62),
++    lightsOut: during(31, 0.05, 0.55),
++    doorOpen: during(34, 0.25, 0.9) + during(36, 0.15, 0.8),
++    missingKey: during(36, 0.18, 0.78),
++    shadowReturn: during(37, 0.05, 0.78),
++    linTalk: Math.max(pulse(4), pulse(7), pulse(12), pulse(29), pulse(36)),
++    zhouTalk: Math.max(pulse(3), pulse(6), pulse(13), pulse(26), pulse(30)),
++    bothBrace: during(24, 0.03, 0.35) * (1 - during(27, 0.1, 0.8)),
++    photo: during(18, 0.1, 0.65),
++  };
++};
+diff --git a/src/pseudohuman/cues.json b/src/pseudohuman/cues.json
+new file mode 100644
+index 0000000..83dce94
+--- /dev/null
++++ b/src/pseudohuman/cues.json
+@@ -0,0 +1,298 @@
++[
++  {
++    "index": 1,
++    "text": "旧楼值班室里，林岚把门反锁。",
++    "startMs": 0,
++    "endMs": 2400,
++    "startFrame": 0,
++    "endFrame": 72
++  },
++  {
++    "index": 2,
++    "text": "走廊的灯闪了两下，周远从楼梯间冲进来。",
++    "startMs": 2600,
++    "endMs": 5000,
++    "startFrame": 78,
++    "endFrame": 150
++  },
++  {
++    "index": 3,
++    "text": "他喘着气说：“外面有人在找我。”",
++    "startMs": 5200,
++    "endMs": 7600,
++    "startFrame": 156,
++    "endFrame": 228
++  },
++  {
++    "index": 4,
++    "text": "林岚问：“谁？”",
++    "startMs": 7800,
++    "endMs": 10100,
++    "startFrame": 234,
++    "endFrame": 303
++  },
++  {
++    "index": 5,
++    "text": "周远摊开手，掌心躺着一把铜钥匙。",
++    "startMs": 10300,
++    "endMs": 13000,
++    "startFrame": 309,
++    "endFrame": 390
++  },
++  {
++    "index": 6,
++    "text": "“你刚才掉在楼下的。”",
++    "startMs": 13200,
++    "endMs": 15800,
++    "startFrame": 396,
++    "endFrame": 474
++  },
++  {
++    "index": 7,
++    "text": "林岚盯着他：“我今天没下楼。”",
++    "startMs": 16000,
++    "endMs": 18400,
++    "startFrame": 480,
++    "endFrame": 552
++  },
++  {
++    "index": 8,
++    "text": "周远把钥匙递过去，她犹豫了一下才接。",
++    "startMs": 18600,
++    "endMs": 21100,
++    "startFrame": 558,
++    "endFrame": 633
++  },
++  {
++    "index": 9,
++    "text": "钥匙刚离开他的手，门外响起三下敲门声。",
++    "startMs": 21300,
++    "endMs": 23500,
++    "startFrame": 639,
++    "endFrame": 705
++  },
++  {
++    "index": 10,
++    "text": "两个人同时回头。",
++    "startMs": 23800,
++    "endMs": 25800,
++    "startFrame": 714,
++    "endFrame": 774
++  },
++  {
++    "index": 11,
++    "text": "门外有人说：“周远，开门，是我。”",
++    "startMs": 26100,
++    "endMs": 28400,
++    "startFrame": 783,
++    "endFrame": 852
++  },
++  {
++    "index": 12,
++    "text": "林岚压低声音：“你认识门外的人？”",
++    "startMs": 28700,
++    "endMs": 31100,
++    "startFrame": 861,
++    "endFrame": 933
++  },
++  {
++    "index": 13,
++    "text": "周远摇头，慢慢举起两只空手。",
++    "startMs": 31400,
++    "endMs": 33600,
++    "startFrame": 942,
++    "endFrame": 1008
++  },
++  {
++    "index": 14,
++    "text": "门把手忽然往下压，锁舌发出轻响。",
++    "startMs": 33900,
++    "endMs": 36200,
++    "startFrame": 1017,
++    "endFrame": 1086
++  },
++  {
++    "index": 15,
++    "text": "林岚把钥匙藏到身后，示意周远别出声。",
++    "startMs": 36500,
++    "endMs": 38900,
++    "startFrame": 1095,
++    "endFrame": 1167
++  },
++  {
++    "index": 16,
++    "text": "门外又传来周远的声音：“林岚，快开门。”",
++    "startMs": 39200,
++    "endMs": 41500,
++    "startFrame": 1176,
++    "endFrame": 1245
++  },
++  {
++    "index": 17,
++    "text": "林岚看着眼前的周远，他没有张嘴。",
++    "startMs": 41800,
++    "endMs": 44000,
++    "startFrame": 1254,
++    "endFrame": 1320
++  },
++  {
++    "index": 18,
++    "text": "门缝下面，慢慢滑进来一张照片。",
++    "startMs": 44300,
++    "endMs": 46600,
++    "startFrame": 1329,
++    "endFrame": 1398
++  },
++  {
++    "index": 19,
++    "text": "照片上，两个人正站在这间值班室里。",
++    "startMs": 46900,
++    "endMs": 49200,
++    "startFrame": 1407,
++    "endFrame": 1476
++  },
++  {
++    "index": 20,
++    "text": "拍照的人，显然就在门外。",
++    "startMs": 49500,
++    "endMs": 51800,
++    "startFrame": 1485,
++    "endFrame": 1554
++  },
++  {
++    "index": 21,
++    "text": "周远突然扑向钥匙，林岚侧身躲开。",
++    "startMs": 52100,
++    "endMs": 54600,
++    "startFrame": 1563,
++    "endFrame": 1638
++  },
++  {
++    "index": 22,
++    "text": "两人撞上桌角，钥匙掉在地上。",
++    "startMs": 54900,
++    "endMs": 57300,
++    "startFrame": 1647,
++    "endFrame": 1719
++  },
++  {
++    "index": 23,
++    "text": "门把手转得更快，门板开始向里晃。",
++    "startMs": 57600,
++    "endMs": 60000,
++    "startFrame": 1728,
++    "endFrame": 1800
++  },
++  {
++    "index": 24,
++    "text": "周远用肩膀抵住门，林岚弯腰捡钥匙。",
++    "startMs": 60300,
++    "endMs": 62600,
++    "startFrame": 1809,
++    "endFrame": 1878
++  },
++  {
++    "index": 25,
++    "text": "门外的人轻声说：“别让她拿到钥匙。”",
++    "startMs": 62900,
++    "endMs": 65200,
++    "startFrame": 1887,
++    "endFrame": 1956
++  },
++  {
++    "index": 26,
++    "text": "周远转头看她，抵门的手松了一下。",
++    "startMs": 65500,
++    "endMs": 67800,
++    "startFrame": 1965,
++    "endFrame": 2034
++  },
++  {
++    "index": 27,
++    "text": "林岚抓住他的袖子，把他往后拉。",
++    "startMs": 68100,
++    "endMs": 70500,
++    "startFrame": 2043,
++    "endFrame": 2115
++  },
++  {
++    "index": 28,
++    "text": "门缝里伸进一只手，摸索着地上的照片。",
++    "startMs": 70800,
++    "endMs": 73200,
++    "startFrame": 2124,
++    "endFrame": 2196
++  },
++  {
++    "index": 29,
++    "text": "林岚举起钥匙，对准门锁，手却停住了。",
++    "startMs": 73500,
++    "endMs": 76000,
++    "startFrame": 2205,
++    "endFrame": 2280
++  },
++  {
++    "index": 30,
++    "text": "周远低声说：“门外那个，才是我。”",
++    "startMs": 76300,
++    "endMs": 78600,
++    "startFrame": 2289,
++    "endFrame": 2358
++  },
++  {
++    "index": 31,
++    "text": "走廊灯灭了，门外的敲门声突然停止。",
++    "startMs": 78900,
++    "endMs": 81400,
++    "startFrame": 2367,
++    "endFrame": 2442
++  },
++  {
++    "index": 32,
++    "text": "黑暗里，值班室的门锁自己转了一圈。",
++    "startMs": 81700,
++    "endMs": 84200,
++    "startFrame": 2451,
++    "endFrame": 2526
++  },
++  {
++    "index": 33,
++    "text": "林岚握紧钥匙，周远伸手挡在她身前。",
++    "startMs": 84500,
++    "endMs": 87000,
++    "startFrame": 2535,
++    "endFrame": 2610
++  },
++  {
++    "index": 34,
++    "text": "门开了一条缝，两个人同时向后退。",
++    "startMs": 87300,
++    "endMs": 90000,
++    "startFrame": 2619,
++    "endFrame": 2700
++  },
++  {
++    "index": 35,
++    "text": "门外传来林岚的声音：“周远，轮到你开门了。”",
++    "startMs": 90300,
++    "endMs": 93000,
++    "startFrame": 2709,
++    "endFrame": 2790
++  },
++  {
++    "index": 36,
++    "text": "她看向自己的手，钥匙已经不见了。",
++    "startMs": 93300,
++    "endMs": 96000,
++    "startFrame": 2799,
++    "endFrame": 2880
++  },
++  {
++    "index": 37,
++    "text": "周远身后的门，正缓缓合上。",
++    "startMs": 96300,
++    "endMs": 99000,
++    "startFrame": 2889,
++    "endFrame": 2970
++  }
++]
+diff --git a/src/pseudohuman/door-test.srt b/src/pseudohuman/door-test.srt
+new file mode 100644
+index 0000000..1e9e1ac
+--- /dev/null
++++ b/src/pseudohuman/door-test.srt
+@@ -0,0 +1,147 @@
++1
++00:00:00,000 --> 00:00:02,400
++旧楼值班室里，林岚把门反锁。
++
++2
++00:00:02,600 --> 00:00:05,000
++走廊的灯闪了两下，周远从楼梯间冲进来。
++
++3
++00:00:05,200 --> 00:00:07,600
++他喘着气说：“外面有人在找我。”
++
++4
++00:00:07,800 --> 00:00:10,100
++林岚问：“谁？”
++
++5
++00:00:10,300 --> 00:00:13,000
++周远摊开手，掌心躺着一把铜钥匙。
++
++6
++00:00:13,200 --> 00:00:15,800
++“你刚才掉在楼下的。”
++
++7
++00:00:16,000 --> 00:00:18,400
++林岚盯着他：“我今天没下楼。”
++
++8
++00:00:18,600 --> 00:00:21,100
++周远把钥匙递过去，她犹豫了一下才接。
++
++9
++00:00:21,300 --> 00:00:23,500
++钥匙刚离开他的手，门外响起三下敲门声。
++
++10
++00:00:23,800 --> 00:00:25,800
++两个人同时回头。
++
++11
++00:00:26,100 --> 00:00:28,400
++门外有人说：“周远，开门，是我。”
++
++12
++00:00:28,700 --> 00:00:31,100
++林岚压低声音：“你认识门外的人？”
++
++13
++00:00:31,400 --> 00:00:33,600
++周远摇头，慢慢举起两只空手。
++
++14
++00:00:33,900 --> 00:00:36,200
++门把手忽然往下压，锁舌发出轻响。
++
++15
++00:00:36,500 --> 00:00:38,900
++林岚把钥匙藏到身后，示意周远别出声。
++
++16
++00:00:39,200 --> 00:00:41,500
++门外又传来周远的声音：“林岚，快开门。”
++
++17
++00:00:41,800 --> 00:00:44,000
++林岚看着眼前的周远，他没有张嘴。
++
++18
++00:00:44,300 --> 00:00:46,600
++门缝下面，慢慢滑进来一张照片。
++
++19
++00:00:46,900 --> 00:00:49,200
++照片上，两个人正站在这间值班室里。
++
++20
++00:00:49,500 --> 00:00:51,800
++拍照的人，显然就在门外。
++
++21
++00:00:52,100 --> 00:00:54,600
++周远突然扑向钥匙，林岚侧身躲开。
++
++22
++00:00:54,900 --> 00:00:57,300
++两人撞上桌角，钥匙掉在地上。
++
++23
++00:00:57,600 --> 00:01:00,000
++门把手转得更快，门板开始向里晃。
++
++24
++00:01:00,300 --> 00:01:02,600
++周远用肩膀抵住门，林岚弯腰捡钥匙。
++
++25
++00:01:02,900 --> 00:01:05,200
++门外的人轻声说：“别让她拿到钥匙。”
++
++26
++00:01:05,500 --> 00:01:07,800
++周远转头看她，抵门的手松了一下。
++
++27
++00:01:08,100 --> 00:01:10,500
++林岚抓住他的袖子，把他往后拉。
++
++28
++00:01:10,800 --> 00:01:13,200
++门缝里伸进一只手，摸索着地上的照片。
++
++29
++00:01:13,500 --> 00:01:16,000
++林岚举起钥匙，对准门锁，手却停住了。
++
++30
++00:01:16,300 --> 00:01:18,600
++周远低声说：“门外那个，才是我。”
++
++31
++00:01:18,900 --> 00:01:21,400
++走廊灯灭了，门外的敲门声突然停止。
++
++32
++00:01:21,700 --> 00:01:24,200
++黑暗里，值班室的门锁自己转了一圈。
++
++33
++00:01:24,500 --> 00:01:27,000
++林岚握紧钥匙，周远伸手挡在她身前。
++
++34
++00:01:27,300 --> 00:01:30,000
++门开了一条缝，两个人同时向后退。
++
++35
++00:01:30,300 --> 00:01:33,000
++门外传来林岚的声音：“周远，轮到你开门了。”
++
++36
++00:01:33,300 --> 00:01:36,000
++她看向自己的手，钥匙已经不见了。
++
++37
++00:01:36,300 --> 00:01:39,000
++周远身后的门，正缓缓合上。
+diff --git a/src/pseudohuman/face-preview.tsx b/src/pseudohuman/face-preview.tsx
+new file mode 100644
+index 0000000..b8bac98
+--- /dev/null
++++ b/src/pseudohuman/face-preview.tsx
+@@ -0,0 +1,83 @@
++import { Composition, registerRoot } from "remotion";
++import { STAND, Stick, walk, type Pose } from "../kit/Stick";
++import { ZHOU } from "./DoorTrial";
++
++const variants = [
++  ["现有周远", undefined],
++  ["A · 错位眼神", "gaze"],
++  ["B · 微抿嘴", "smile"],
++  ["C · 眼神＋微抿嘴", "both"],
++] as const;
++
++const actions: { title: string; facing: 1 | -1; pose: Pose; mouthOpen?: number; eyesClosed?: boolean }[] = [
++  { title: "反向行走", facing: -1, pose: walk(0.28) },
++  { title: "侧倾抬手", facing: 1, pose: { ...STAND, lean: 0.42, headTilt: -0.17, armF: [2.15, 0.45] } },
++  { title: "张嘴", facing: 1, pose: { ...STAND, headTilt: 0.24 }, mouthOpen: 0.9 },
++  { title: "眨眼闭合", facing: 1, pose: STAND, eyesClosed: true },
++];
++
++const FacePreview = () => (
++  <svg width={1280} height={820} viewBox="0 0 1280 820" fontFamily="sans-serif" textAnchor="middle" fill="#edf0f1">
++    <rect width={1280} height={820} fill="#505357" />
++    <text x={640} y={46} fontSize={28}>火柴人版 · 原角色表情对照</text>
++    <path d="M32 400H1248" stroke="#72767b" strokeOpacity=".5" />
++    <text x={640} y={442} fontSize={21}>叠加版 · 原有姿态与口型抽查</text>
++    {variants.map(([title, faceAccent], i) => (
++      <g key={title} transform={`translate(${320 * i},0)`}>
++        <svg x={12} y={76} width={296} height={268} viewBox="-106 -104 212 222">
++          <Stick x={0} floor={530} hip={[0, 276]} appearance="pseudoHuman" look={ZHOU} lookAt={0.5} faceAccent={faceAccent} />
++        </svg>
++        <text x={160} y={374} fontSize={22}>{title}</text>
++      </g>
++    ))}
++    {actions.map(({ title, ...action }, i) => (
++      <g key={title} transform={`translate(${320 * i},0)`}>
++        <svg x={12} y={461} width={296} height={298} viewBox="-265 -111 530 678">
++          <Stick x={0} floor={530} hip={[0, 276]} appearance="pseudoHuman" look={ZHOU} faceAccent="both" {...action} />
++        </svg>
++        <text x={160} y={789} fontSize={19}>{title}</text>
++      </g>
++    ))}
++  </svg>
++);
++
++const gazeVariants = [
++  ["原版", undefined],
++  ["替身", "stare"],
++] as const;
++
++const slitVariants = [
++  ["上一版", "stare"],
++  ["细黑眼缝", "eyeSlits"],
++] as const;
++
++const GazePreview = ({ eyeSlits = false }: { eyeSlits?: boolean }) => (
++  <svg width={820} height={640} viewBox="0 0 820 640" fontFamily="sans-serif" textAnchor="middle" fill="#edf0f1">
++    <rect width={820} height={640} fill="#505357" />
++    <text x={408} y={42} fontSize={26}>{eyeSlits ? "火柴人 · 黑眼缝试验" : "火柴人 · 对称五官试验"}</text>
++    <path d="M36 354H784" stroke="#72767b" />
++    <text x={65} y={220} fontSize={18}>闭嘴</text>
++    <text x={65} y={486} fontSize={18}>{eyeSlits ? "半张嘴" : "张嘴"}</text>
++    {(eyeSlits ? slitVariants : gazeVariants).map(([title, faceAccent], i) => (
++      <g key={title} transform={`translate(${121 + i * 337},0)`}>
++        <text x={139} y={86} fontSize={22}>{title}</text>
++        {[0, eyeSlits ? 0.5 : 0.9].map((mouthOpen, row) => (
++          <svg key={mouthOpen} x={0} y={100 + row * 266} width={278} height={244} viewBox="-108 -94 216 196">
++            <Stick x={0} floor={530} hip={[0, 276]} appearance="pseudoHuman" look={ZHOU}
++              lookAt={0.5} mouthOpen={mouthOpen} faceAccent={faceAccent} />
++          </svg>
++        ))}
++      </g>
++    ))}
++  </svg>
++);
++
++const Root = () => (
++  <>
++    <Composition id="FacePreview" component={FacePreview} durationInFrames={1} fps={30} width={1280} height={820} />
++    <Composition id="GazePreview" component={GazePreview} durationInFrames={1} fps={30} width={820} height={640} />
++    <Composition id="EyeSlitPreview" component={GazePreview} defaultProps={{ eyeSlits: true }}
++      durationInFrames={1} fps={30} width={820} height={640} />
++  </>
++);
++registerRoot(Root);
+diff --git a/src/pseudohuman/head-preview.tsx b/src/pseudohuman/head-preview.tsx
+new file mode 100644
+index 0000000..46d1905
+--- /dev/null
++++ b/src/pseudohuman/head-preview.tsx
+@@ -0,0 +1,21 @@
++import { Composition, registerRoot } from "remotion";
++import { HeadModel } from "./HeadModel";
++
++const HeadPreview = () => (
++  <svg width="960" height="548" viewBox="0 0 960 548">
++    <rect width="960" height="548" fill="#353638" />
++    <path d="M480 82v408" stroke="#646368" />
++    <g fill="#e7e1d9" fontFamily="sans-serif" textAnchor="middle">
++      <text x="480" y="51" fontSize="24">火柴人骨架 · 二维头部</text>
++      <text x="240" y="519" fontSize="19">周远</text>
++      <text x="720" y="519" fontSize="19">替身</text>
++    </g>
++    <g transform="translate(16 66) scale(1.16)"><HeadModel /></g>
++    <g transform="translate(496 66) scale(1.16)"><HeadModel double /></g>
++  </svg>
++);
++
++const Root = () => (
++  <Composition id="HeadPreview" component={HeadPreview} durationInFrames={1} fps={30} width={960} height={548} />
++);
++registerRoot(Root);
+diff --git a/src/pseudohuman/index.tsx b/src/pseudohuman/index.tsx
+new file mode 100644
+index 0000000..e831337
+--- /dev/null
++++ b/src/pseudohuman/index.tsx
+@@ -0,0 +1,10 @@
++import { Composition, registerRoot } from "remotion";
++import { durationInFrames, fps } from "./acting";
++import { DoorTrial } from "./DoorTrial";
++
++const Root = () => (
++  <Composition id="PseudoHumanDoorTrial" component={DoorTrial}
++    durationInFrames={durationInFrames} fps={fps} width={1080} height={1920} />
++);
++
++registerRoot(Root);
